@@ -14,7 +14,7 @@
 
 - 月份照片放在 `assets/images/`，然后在 `aibo-christmas.html` 的 `MONTHS` 数组中填写相对路径。
 - 背景音乐放在 `assets/music/`，在页面的 `<audio>` 音源路径中指定文件名。音量目前设为 8%，并循环播放。
-- 圣诞信内容可编辑脚本中的 `LETTER` 和 `FROM`。
+- 圣诞留言板的小纸条可在脚本顶部的 `NOTES` 数组中编辑；每张纸条有 `title` 和 `text`。
 
 音乐来源及许可信息请保留在项目中：
 

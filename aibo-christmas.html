@@ -15,6 +15,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 canvas#scene{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:default}
 #ui{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 #ui.on{opacity:1}
+#monthOtter{position:absolute;right:max(12px,calc(50% - 300px));bottom:calc(125px + env(safe-area-inset-bottom,0px));width:100px;text-align:center;pointer-events:none}
+#monthOtter svg{display:block;width:90px;height:102px;margin:0 auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));animation:otterSway 4s ease-in-out infinite;transform-origin:50% 90%}
+#monthOtterLabel{display:block;margin-top:3px;font-size:11px;line-height:1.6;color:#f2dfb6;letter-spacing:.05em;text-shadow:0 2px 5px #07151f}
+@media(max-width:420px){#monthOtter{right:6px;width:78px;bottom:120px}#monthOtter svg{width:72px;height:82px}#monthOtterLabel{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#monthOtter svg{animation:none}}
 #top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 20px);left:0;right:0;padding:0 24px}
 #ttl{font-size:12px;letter-spacing:.4em;color:var(--gold);opacity:.85}
 #mt{font-size:26px;font-weight:600;letter-spacing:.2em;margin:8px 0 6px;background:linear-gradient(180deg,#fff7dc,#e8cf9a 60%,#c19a55);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -22,9 +27,9 @@ canvas#scene{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:
 #bar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:auto}
 #nextWrap{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 auto 8px;animation:nextReveal .8s ease both}
 #nextWrap[hidden]{display:none}
-#nextArrow{color:#f3d99e;font-size:22px;line-height:1;text-shadow:0 0 12px rgba(255,205,105,.8);animation:pointDown 1s ease-in-out infinite}
-#nextStep{background:linear-gradient(180deg,rgba(250,224,171,.95),rgba(208,163,91,.95));border:0;color:#2a1d02;box-shadow:0 0 24px rgba(255,205,105,.34)}
-@keyframes pointDown{50%{transform:translateY(5px)}}
+#nextArrow{color:#f3d99e;font-size:22px;line-height:1;text-shadow:0 0 12px rgba(255,205,105,.8);animation:pointUp 1s ease-in-out infinite}
+#nextLabel{font-size:13px;letter-spacing:.12em;color:#f3e3bd;text-shadow:0 0 12px rgba(255,205,105,.5)}
+@keyframes pointUp{50%{transform:translateY(-5px)}}
 @keyframes nextReveal{from{opacity:0;transform:translateY(8px)}}
 #music{position:fixed;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:10;padding:7px 12px;font-size:12px;letter-spacing:.06em;background:rgba(5,18,28,.7);backdrop-filter:blur(8px)}
 #pills{display:flex;gap:8px;overflow-x:auto;padding:6px 16px;scrollbar-width:none;justify-content:flex-start}
@@ -41,7 +46,42 @@ button:active{transform:scale(.96)}
 #gate,#letter{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
 #gate{z-index:9;background:radial-gradient(ellipse at 50% 42%,#1f4046,#07151a 70%);transition:opacity .9s ease}
 #gate.gone{opacity:0;pointer-events:none}
+#gate:not(.counting){background:radial-gradient(ellipse at 50% 48%,#33453e 0%,#142c2e 42%,#091a22 80%)}
+.gate-frame{position:absolute;inset:max(18px,5vh) max(18px,7vw);border:1px solid rgba(230,202,142,.24);border-radius:100px 100px 20px 20px;pointer-events:none;box-shadow:inset 0 0 65px rgba(236,201,128,.04)}
+.gate-trim{position:absolute;top:6vh;left:15%;width:70%;height:80px;pointer-events:none;opacity:.85}
+.gate-kicker{font:11px Georgia,serif;letter-spacing:.32em;color:#dac59b;margin:0 0 12px}
+.gate-message{margin:0;max-width:280px;text-align:center;font-size:13px;line-height:2;color:#c3cfc7;letter-spacing:.12em}
+#gate #gt{text-align:center;font-size:clamp(18px,4.7vw,26px);line-height:1.7;max-width:85vw}
+#gate.counting .gate-intro{display:none}
+#gate:not(.counting) #open{box-shadow:0 0 70px rgba(237,199,114,.09)}
+@media(max-height:550px){.gate-trim{height:40px;top:12px}.gate-kicker{margin:0}.gate-message{display:none}#gate{gap:8px}}
 #letter{z-index:8;background:rgba(5,14,16,.88)}
+#letter.board-open{background:rgba(4,12,20,.72);backdrop-filter:blur(4px)}
+#letter.board-open .card{position:relative;width:min(94vw,1000px);height:min(86vh,760px);max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;border:3px solid rgba(236,202,130,.92);border-radius:22px;background:linear-gradient(155deg,rgba(21,67,56,.99),rgba(8,35,33,.99));box-shadow:0 0 0 9px rgba(232,207,154,.09),0 0 90px rgba(255,194,86,.3),inset 0 0 42px rgba(146,236,191,.1)}
+#letter.board-open .card:before{content:"✦  ·  ❄  ·  ✦";display:block;margin:0 0 14px;color:#f3d58f;letter-spacing:.35em;font-size:17px;text-shadow:0 0 12px rgba(255,204,103,.75)}
+#letter.board-open .card:after{content:"✧";position:absolute;top:-18px;left:calc(50% - 18px);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff3c8;background:radial-gradient(circle,rgba(255,235,174,.65),rgba(255,194,86,.12) 68%,transparent);font-size:25px;text-shadow:0 0 16px #ffd36b}
+#letter.board-open #ltext{font-size:14px;line-height:1.6;margin:0 0 12px}
+.board-otter{display:block;width:112px;height:126px;flex:none;margin:-12px auto 0;filter:drop-shadow(0 5px 5px rgba(0,0,0,.2));animation:otterSway 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes otterSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.board-otter{animation:none}}
+.christmas-garland{height:62px;flex:none;width:100%;margin:-8px 0 8px;overflow:visible}
+.christmas-garland .bulb{fill:#ffe3a0;filter:drop-shadow(0 0 4px #ffc761);animation:bulbGlow 3s ease-in-out infinite alternate}
+.christmas-garland .bulb:nth-of-type(even){animation-delay:-1.5s}
+@keyframes bulbGlow{to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.christmas-garland .bulb{animation:none}}
+#notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,24px);width:100%;flex:1;margin:8px 0 20px;perspective:900px}
+.note{position:relative;min-height:128px;padding:24px 18px 16px;border:0;border-radius:5px 3px 7px 4px;color:#3d3124;text-align:left;box-shadow:0 9px 20px rgba(0,0,0,.28);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+.note:hover{transform:translateY(-5px) rotate(0deg)!important;box-shadow:0 14px 26px rgba(0,0,0,.35)}
+.note:nth-child(4n+1){background:#f5e7c8;transform:rotate(-1.7deg)}.note:nth-child(4n+2){background:#e7f0dc;transform:rotate(1.3deg)}.note:nth-child(4n+3){background:#f4dcd7;transform:rotate(-1deg)}.note:nth-child(4n){background:#dceaf0;transform:rotate(1.8deg)}
+.note-pin{position:absolute;top:8px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b9,#c87938 72%);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.note-title{display:block;margin:4px 0 10px;font-size:17px;letter-spacing:.08em;font-weight:600}
+.note-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.65;opacity:.78;white-space:pre-line}
+#noteView{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(2,8,14,.74);backdrop-filter:blur(5px)}
+#noteView[hidden]{display:none}
+.note-paper{position:relative;width:min(88vw,560px);min-height:300px;padding:54px 34px 38px;background:linear-gradient(145deg,#fff3d4,#eed8ac);border:1px solid #d0ae70;border-radius:8px;color:#3a3023;box-shadow:0 20px 65px rgba(0,0,0,.5),0 0 34px rgba(255,215,135,.2);transform:rotate(-.7deg);animation:rise .45s ease both}
+#noteTitle{margin:0 0 24px;color:#8b5b26;font-size:24px;letter-spacing:.12em}
+#noteText{margin:0;font-size:18px;line-height:2;white-space:pre-line;text-align:left}
+#noteClose{position:absolute;right:12px;top:12px;padding:5px 13px;color:#664a2b;border-color:rgba(114,83,43,.4);background:rgba(255,255,255,.36)}
 #gate[hidden],#letter[hidden]{display:none}
 #gt{margin:0;font-size:22px;letter-spacing:.2em;color:#f3e3bd;font-weight:400}
 #gs{margin:0;font-size:12px;letter-spacing:.3em;opacity:.6}
@@ -60,6 +100,36 @@ button:active{transform:scale(.96)}
 #lbt{font-size:20px;letter-spacing:.1em;color:#f3e3bd;margin:12px 0 4px}
 @media (prefers-reduced-motion:reduce){#open,.card{animation:none}#ui{transition:none}}
 </style>
+<style>
+#christmasCountdown{width:min(90vw,440px);text-align:center;color:#f3e3bd}
+#christmasCountdown[hidden]{display:none}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+.countdown-grid span{padding:16px 4px;border:1px solid rgba(232,207,154,.3);border-radius:14px;background:rgba(255,255,255,.04);font-size:12px}
+.countdown-grid b{display:block;font-size:clamp(24px,7vw,38px);font-weight:400;font-variant-numeric:tabular-nums;margin-bottom:6px}
+#christmasCountdown p{font-size:14px;line-height:1.9;letter-spacing:.08em}
+#countdownMilestones{display:flex;justify-content:center;gap:18px;margin:15px 0;color:rgba(255,226,164,.2);font-size:23px}
+#countdownMilestones[hidden]{display:none}
+#countdownMilestones .lit{color:#ffe1a0;text-shadow:0 0 14px #dca452;transition:color 1s,text-shadow 1s}
+#gate.counting.final-five{background:radial-gradient(ellipse at 50% 36%,#364738,#18332f 45%,#091a22 85%)}
+#gate.counting.final-five .countdown-grid span{border-color:rgba(240,205,135,.55);background:linear-gradient(145deg,rgba(205,62,77,.17),rgba(222,178,96,.1))}
+#gate.counting.christmas-eve{background:radial-gradient(ellipse at 50% 36%,#60432b,#292c30 48%,#101c28 85%)}
+#gate.counting.christmas-eve .countdown-grid{filter:drop-shadow(0 0 12px rgba(255,199,92,.18))}
+#gate.counting{overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#36324f 0%,#142c3b 42%,#07151f 80%)}
+#gate.counting #open{position:absolute;z-index:2;left:calc(50% - 65px);top:calc(50% - 65px);margin:0;pointer-events:none;animation:countdownStar 1.4s cubic-bezier(.22,.7,.25,1) both}
+#gate.counting #christmasCountdown{position:relative;z-index:1;animation:countdownReveal .9s .55s both}
+#gate.counting .countdown-grid span{animation:countdownCard .7s both;animation-delay:.8s;box-shadow:0 8px 26px rgba(0,0,0,.15),inset 0 1px rgba(255,242,211,.1)}
+#gate.counting .countdown-grid span:nth-child(2){animation-delay:.95s}
+#gate.counting .countdown-grid span:nth-child(3){animation-delay:1.1s}
+#gate.counting .countdown-grid span:nth-child(4){animation-delay:1.25s}
+#gate.counting:before,#gate.counting:after{content:"";position:absolute;inset:-15%;pointer-events:none;background-image:radial-gradient(circle,#ffe8b4 1px,transparent 2px),radial-gradient(circle,#cbdfff 1px,transparent 2px);background-size:83px 113px,137px 157px;background-position:12px 30px,60px 80px;opacity:.35;animation:countdownDust 18s linear infinite}
+#gate.counting:after{background-size:173px 193px,211px 241px;opacity:.18;animation-duration:28s;animation-direction:reverse}
+@keyframes countdownStar{0%{transform:translateY(0) scale(1);opacity:1}35%{transform:translateY(-25px) scale(1.15);filter:brightness(1.4)}100%{transform:translateY(-155px) scale(.55);opacity:.9}}
+@keyframes countdownReveal{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes countdownCard{from{opacity:0;transform:translateY(-25px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes countdownDust{to{transform:translateY(-100px)}}
+@media(max-height:550px){@keyframes countdownStar{to{transform:translateY(-115px) scale(.4)}}}
+@media(prefers-reduced-motion:reduce){#gate.counting #open{animation:none;transform:translateY(-155px) scale(.55)}#gate.counting #christmasCountdown,#gate.counting .countdown-grid span,#gate.counting:before,#gate.counting:after{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="scene" aria-label="圣诞夜里的一棵圣诞树，树上挂着一年十二个月的回忆" role="img"></canvas>
@@ -69,28 +139,79 @@ button:active{transform:scale(.96)}
 <button id="music" type="button" aria-pressed="false">♫ 音乐：关</button>
 
 <div id="ui">
+  <div id="monthOtter"><div id="monthOtterArt"></div><span id="monthOtterLabel"></span></div>
   <div id="top">
     <div id="ttl">给你的圣诞礼物</div>
     <div id="mt">12月 · 圣诞</div>
     <div id="cap" aria-live="polite"></div>
   </div>
   <div id="bar">
-    <div id="nextWrap" hidden><span id="nextArrow" aria-hidden="true">↓</span><button id="nextStep" type="button">下一步</button></div>
+    <div id="nextWrap" hidden><span id="nextArrow" aria-hidden="true">↑</span><span id="nextLabel">点击树顶的星星</span></div>
     <button id="seephoto" type="button" hidden>看这个月的照片</button>
     <div id="pills" role="group" aria-label="选择月份"></div>
   </div>
 </div>
 
 <div id="gate">
+  <div class="gate-frame gate-intro" aria-hidden="true"></div>
+  <svg class="gate-trim gate-intro" viewBox="0 0 500 80" aria-hidden="true">
+    <path d="M15 10Q250 100 485 10" fill="none" stroke="#406b53" stroke-width="10"/>
+    <path d="M40 18L55 1M60 24L83 8M86 30L112 15M120 38L144 23M158 47L180 30M205 52L225 35M460 18L445 1M440 24L417 8M414 30L388 15M380 38L356 23M342 47L320 30M295 52L275 35" fill="none" stroke="#63876a" stroke-width="3"/>
+    <g fill="#ffe3a0" style="filter:drop-shadow(0 0 5px #eac477)"><circle cx="55" cy="24" r="3"/><circle cx="130" cy="42" r="3"/><circle cx="207" cy="55" r="3"/><circle cx="293" cy="55" r="3"/><circle cx="370" cy="42" r="3"/><circle cx="445" cy="24" r="3"/></g>
+    <path d="M250 48Q221 24 225 49Q229 63 250 48Q279 24 275 49Q271 63 250 48L242 75L255 67L265 76L255 49" fill="#b64352"/>
+  </svg>
+  <p class="gate-kicker gate-intro">A LITTLE CHRISTMAS MAGIC</p>
+  <div id="christmasCountdown" hidden>
+    <p id="countdownPreview" hidden style="font-size:12px;opacity:.65">预览模式 · 不影响正式倒计时</p>
+    <p id="countdownHeading">这份圣诞惊喜，等到 12 月 25 日再打开 ✦</p>
+    <div class="countdown-grid" role="timer" aria-label="距离圣诞节">
+      <span><b id="countDays">00</b>天</span><span><b id="countHours">00</b>时</span><span><b id="countMinutes">00</b>分</span><span><b id="countSeconds">00</b>秒</span>
+    </div>
+    <div id="countdownMilestones" hidden aria-label="圣诞前五天的期待"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+    <p id="countdownMessage">愿等待的每一天，都有一点甜。</p>
+  </div>
   <p id="gt">有一份礼物，给你</p>
+    <p class="gate-message gate-intro" id="gateMessage">有一份圣诞惊喜，正在等你。<br>愿这个冬天，多一点温柔。</p>
   <button id="open" type="button" aria-label="轻点星星，打开礼物">✦</button>
   <p id="gs">轻点星星</p>
 </div>
 
 <div id="letter" role="dialog" aria-modal="true" aria-label="一封信" hidden>
   <div class="card">
+    <svg class="christmas-garland" viewBox="0 0 600 70" aria-hidden="true">
+      <defs><pattern id="pineNeedles" width="32" height="60" patternUnits="userSpaceOnUse"><path d="M0 32L19 10M8 34L29 15M0 32L19 52M8 34L29 56" fill="none" stroke="#438768" stroke-width="3"/></pattern></defs>
+      <path d="M10 24Q150 58 300 28Q450 58 590 24" fill="none" stroke="#235640" stroke-width="25"/>
+      <path d="M10 24Q150 58 300 28Q450 58 590 24" fill="none" stroke="url(#pineNeedles)" stroke-width="38"/>
+      <path d="M20 29Q150 69 300 34Q450 69 580 29" fill="none" stroke="#bc9a54" stroke-width="1"/>
+      <g class="bulb"><circle cx="40" cy="34" r="3"/><circle cx="130" cy="48" r="3"/><circle cx="230" cy="45" r="3"/><circle cx="360" cy="47" r="3"/><circle cx="470" cy="47" r="3"/><circle cx="560" cy="34" r="3"/></g>
+      <path d="M300 29Q258 -2 265 28Q269 47 300 29Q342 -2 335 28Q330 47 300 29M292 32L278 60L294 55L302 37L311 58L325 63L308 32" fill="#b42e42" stroke="#e66369" stroke-width="1"/>
+      <circle cx="300" cy="29" r="6" fill="#edc77e"/>
+    </svg>
+    <svg class="board-otter" viewBox="0 0 120 135" role="img" aria-label="戴着圣诞帽、抱着爱心的小水獭">
+      <path d="M80 100Q117 100 105 122Q94 131 75 116" fill="#74503d"/>
+      <ellipse cx="60" cy="99" rx="31" ry="32" fill="#93674b"/>
+      <ellipse cx="60" cy="103" rx="20" ry="23" fill="#d9b58d"/>
+      <ellipse cx="39" cy="125" rx="12" ry="6" fill="#74503d"/><ellipse cx="80" cy="125" rx="12" ry="6" fill="#74503d"/>
+      <circle cx="29" cy="49" r="11" fill="#93674b"/><circle cx="91" cy="49" r="11" fill="#93674b"/>
+      <circle cx="29" cy="49" r="6" fill="#d9ad8c"/><circle cx="91" cy="49" r="6" fill="#d9ad8c"/>
+      <ellipse cx="60" cy="63" rx="36" ry="29" fill="#a87a55"/>
+      <ellipse cx="60" cy="72" rx="24" ry="16" fill="#efd3ae"/>
+      <circle cx="44" cy="60" r="3.5" fill="#292126"/><circle cx="76" cy="60" r="3.5" fill="#292126"/>
+      <circle cx="45" cy="59" r="1.1" fill="white"/><circle cx="77" cy="59" r="1.1" fill="white"/>
+      <ellipse cx="60" cy="69" rx="6" ry="4" fill="#443029"/>
+      <path d="M60 73V76M60 76Q55 81 51 76M60 76Q65 81 69 76M40 72L24 69M40 77L23 79M80 72L96 69M80 77L97 79" fill="none" stroke="#76523e" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="34" cy="68" rx="5" ry="3" fill="#e8a18d" opacity=".6"/><ellipse cx="86" cy="68" rx="5" ry="3" fill="#e8a18d" opacity=".6"/>
+      <g class="otter-hat">
+      <path d="M32 38Q38 4 66 8Q87 9 92 29L79 29Q69 19 67 26L85 39Z" fill="#c33c4b"/>
+      <path d="M32 38Q57 31 85 39" fill="none" stroke="#fff2dc" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="93" cy="28" r="8" fill="#fff2dc"/>
+      </g>
+      <path class="otter-heart" d="M60 114L42 98C30 83 52 78 60 91C69 78 90 83 78 98Z" fill="#db5263" stroke="#f29b97" stroke-width="1.5"/>
+      <ellipse cx="37" cy="100" rx="8" ry="12" fill="#a87a55" transform="rotate(-25 37 100)"/><ellipse cx="83" cy="100" rx="8" ry="12" fill="#a87a55" transform="rotate(25 83 100)"/>
+    </svg>
     <p id="lhead">给你的圣诞信</p>
-    <p id="ltext"></p>
+    <p id="ltext">点击一张纸条，看看里面的话</p>
+    <div id="notesGrid" aria-label="圣诞留言纸条"></div>
     <p id="lfrom"></p>
     <button id="lagain" type="button">再看一遍</button> <button id="lfree" type="button">自己逛逛</button>
   </div>
@@ -104,11 +225,25 @@ button:active{transform:scale(.96)}
   </div>
 </div>
 
+<div id="noteView" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+  <div class="note-paper">
+    <button id="noteClose" type="button" aria-label="关闭纸条">关闭</button>
+    <h2 id="noteTitle"></h2>
+    <p id="noteText"></p>
+  </div>
+</div>
+
 <script>
 (function(){
   // ====== 在这里改成你自己的内容 ======
   var TO='你',FROM='爱播';
   var LETTER='（之后把想说的话写在这里）'; // 之后可在这里替换成自己的信件内容
+  var NOTES=[
+    {title:'给你的一句话',text:LETTER},
+    {title:'最喜欢的回忆',text:'（之后写下一段你们的回忆）'},
+    {title:'一起完成的愿望',text:'（之后写下想一起做的事）'},
+    {title:'圣诞祝福',text:'（之后写下送给对方的祝福）'}
+  ];
   var CAPS=['','','','','','','','','','','',''];            // 每个月一句小字，空着会用默认的
   var MONTHS=[[],[],[],[],[],[],[],[],[],[],[],[]];        // 每个月的照片地址，最多 14 张
   // ===================================
@@ -127,13 +262,22 @@ button:active{transform:scale(.96)}
     {n:'落叶',gl:'220,160,100',fx:['217,160,102','dot'],bc:['#d9a066','#6b3e14']},
     {n:'圣诞',gl:'255,200,110',fx:['255,255,255','dot'],bc:['#7be0b0','#16694a']}
   ];
+  // Each month colors the tree lights, spiral ribbon, and glass ornaments.
+  var TREE_COLORS=[
+    ['#ffd36f','#fff1bb','#ff8d70'],['#ff94b8','#ffd5e5','#e96b93'],
+    ['#ffc5de','#fff0f7','#b8e1c5'],['#9fe2c2','#d1f7ee','#81bddd'],
+    ['#ffd879','#fff3b4','#a1e1bb'],['#ff8994','#d5f3c2','#73d7b2'],
+    ['#82d8ff','#d4f6ff','#65b7df'],['#b8a1ff','#e4d9ff','#8edbd9'],
+    ['#f4ce86','#fff2ca','#e4b075'],['#ffad69','#ffdb9c','#d97950'],
+    ['#dcb17d','#f4dfba','#b58b65'],['#ffc84d','#8cf4ed','#ef5264']
+  ];
   var TIERS=[{ay:64,by:196,hw:64},{ay:128,by:300,hw:98},{ay:214,by:410,hw:132},{ay:310,by:520,hw:162},{ay:410,by:606,hw:188}];
   var BULBC=['255,211,107','255,90,95','255,243,214','255,211,107','255,90,95'];
 
   var cv=document.getElementById('scene'),g=cv.getContext('2d');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,dpr=1,k=1,ox=0,oy=0,now=0,last=0;
-  var phase=0,introStart=0,cur=11,orn=[],ORN={},imgs=[],tierCv=[],stars=[],flakes=[],sparks=[],trail=[],tierFlag=[],landed=false,pulseT=-1e9,endingAt=0;
+  var phase=0,introStart=0,cur=11,orn=[],ORN={},imgs=[],tierCv=[],stars=[],flakes=[],sparks=[],trail=[],tierFlag=[],landed=false,pulseT=-1e9,endingAt=0,meteorStart=0,meteorites=[],meteorTimer=null,treeFadeStart=0;
   var fxc='255,255,255',fxk='dot',tmr=null,playing=false;
   var spin=0,spinRate=.0003;
 
@@ -226,7 +370,16 @@ button:active{transform:scale(.96)}
     while(!list&&rp>=9){list=tryPlace(m,rp);rp-=1;}
     list=list||[];
     pal=[['#ef4757','#a3121f'],['#f6d27a','#b98324'],['#fff7ea','#b9ae98'],T[m].bc,['#ef4757','#a3121f'],['#f6d27a','#b98324']];
-    for(i=0;i<list.length;i++){list[i].col=pal[Math.floor(rr()*pal.length)];}
+    for(i=0;i<list.length;i++){
+      list[i].col=pal[Math.floor(rr()*pal.length)];
+      if(list[i].ph>=0){
+        // Allocate photos independently so decorative balls cannot cluster them.
+        var photoIndex=list[i].ph;
+        list[i].orbitAngle=Math.PI/2+photoIndex*Math.PI*2/Math.max(1,np);
+        var heightIndex=photoIndex%2===0?photoIndex/2:Math.ceil(np/2)+(photoIndex-1)/2;
+        list[i].y=np===1?350:220+heightIndex*320/(np-1);
+      }
+    }
     list.sort(function(p,q){return p.y-q.y;});
     return list;
   }
@@ -266,6 +419,15 @@ button:active{transform:scale(.96)}
     for(i=0;i<10;i++){r=i%2?8.6:20;a=-1.5708+i*.6283;g.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
     g.closePath();g.fill();g.restore();
   }
+  function drawStarHint(){
+    var pulse=.72+.28*Math.sin(now*.006);
+    g.save();g.globalAlpha=pulse;g.textAlign='center';g.textBaseline='middle';
+    g.font='12px "Noto Serif SC","Songti SC",serif';g.fillStyle='rgba(255,237,190,.92)';
+    g.shadowColor='#ffd36b';g.shadowBlur=9;g.fillText('点击星星',200,24);
+    g.beginPath();g.moveTo(200,37);g.lineTo(200,57);g.strokeStyle='rgba(255,226,165,.92)';g.lineWidth=1.5;g.stroke();
+    g.beginPath();g.moveTo(195,52);g.lineTo(200,59);g.lineTo(205,52);g.stroke();
+    g.restore();
+  }
   function gift(x,y,w,h,paper,rib,sc){
     var sh;
     g.save();g.translate(x+w/2,y+h);g.scale(sc,sc);g.translate(-(x+w/2),-(y+h));
@@ -281,8 +443,42 @@ button:active{transform:scale(.96)}
     var i,a,v;
     for(i=0;i<n;i++){a=Math.random()*6.2832;v=rnd(.4,1)*spd;sparks.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.6,1.2),s:rnd(1,2.6),c:cols[Math.floor(Math.random()*cols.length)],st:Math.random()<.3});}
   }
+  function createMeteorShower(){
+    var i,angle,speed,big;
+    meteorStart=now;meteorites=[];
+    for(i=0;i<42;i++){
+      angle=rnd(.48,.62);speed=rnd(3.4,6.5);big=i%12===4;
+      meteorites.push({x:rnd(-120,300),y:rnd(-100,380),vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+        len:big?rnd(80,115):rnd(30,70),delay:rnd(100,2950),life:rnd(650,1250),
+        color:i%3===0?'190,220,255':'255,240,207',big:big,brightness:rnd(.4,.85)});
+    }
+  }
 
-  // ---------- 背景与飘落物 ----------
+  function drawMeteorShower(){
+    var i,m,age,q,x,y,tail,speed,tx,ty,fade,gradient;
+    if(!meteorStart)return;
+    g.save();g.lineCap='round';g.globalCompositeOperation='lighter';
+    for(i=0;i<meteorites.length;i++){
+      m=meteorites[i];age=now-meteorStart-m.delay;if(age<0||age>m.life)continue;
+      q=age/m.life;x=m.x+m.vx*age/16.667;y=m.y+m.vy*age/16.667;
+      tail=m.len*(.35+.65*Math.sin(q*Math.PI));speed=Math.hypot(m.vx,m.vy);
+      tx=x-m.vx/speed*tail;ty=y-m.vy/speed*tail;
+      fade=Math.min(1,q/.15)*Math.pow(1-q, .65)*m.brightness;
+      g.globalAlpha=fade;
+      gradient=g.createLinearGradient(tx,ty,x,y);
+      gradient.addColorStop(0,'rgba('+m.color+',0)');
+      gradient.addColorStop(.45,'rgba('+m.color+',.12)');
+      gradient.addColorStop(.85,'rgba('+m.color+',.6)');
+      gradient.addColorStop(1,'rgba(255,255,250,1)');
+      g.strokeStyle=gradient;g.lineWidth=m.big?3:1.5;
+      g.shadowColor='rgb('+m.color+')';g.shadowBlur=m.big?10:4;
+      g.beginPath();g.moveTo(tx,ty);g.lineTo(x,y);g.stroke();
+      g.shadowBlur=0;g.lineWidth=m.big?.85:.45;
+      g.beginPath();g.moveTo(tx,ty);g.lineTo(x,y);g.stroke();
+      g.fillStyle='#fffdf5';g.beginPath();g.arc(x,y,m.big?1.45:.7,0,Math.PI*2);g.fill();
+    }
+    g.restore();
+  }
   function resize(){
     var i,sc;
     W=window.innerWidth;H=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,2);
@@ -292,6 +488,25 @@ button:active{transform:scale(.96)}
     stars=[];for(i=0;i<90;i++)stars.push({x:Math.random(),y:Math.random()*.6,s:Math.random()*1.6+.4,p:Math.random()*6.28});
     flakes=[];var N=Math.max(45,Math.min(90,Math.round(W*H/15000)));
     for(i=0;i<N;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.7,p:Math.random()*6.28});
+  }
+  function drawNebula(opacity){
+    g.save();g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=opacity;
+    var gr=g.createLinearGradient(0,0,W,H),i,s,x,y,r;
+    gr.addColorStop(0,'#10182e');gr.addColorStop(.45,'#242043');gr.addColorStop(1,'#0c293a');
+    g.fillStyle=gr;g.fillRect(0,0,W,H);
+    var clouds=[[.2,.3,.65,'91,72,166'],[.68,.43,.7,'55,99,166'],[.48,.58,.48,'137,73,144'],[.82,.74,.5,'40,117,139']];
+    for(i=0;i<clouds.length;i++){
+      s=clouds[i];x=W*(s[0]+.025*Math.sin(now*.00009+i));y=H*s[1];r=Math.max(W,H)*s[2];
+      gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba('+s[3]+',.33)');gr.addColorStop(.4,'rgba('+s[3]+',.14)');gr.addColorStop(1,'rgba('+s[3]+',0)');
+      g.fillStyle=gr;g.fillRect(0,0,W,H);
+    }
+    for(i=0;i<150;i++){
+      x=((i*.61803398875)%1)*W;y=((i*.41421356237)%1)*H;
+      g.globalAlpha=opacity*(.16+.3*(.5+.5*Math.sin(now*.0008+i*2.4)));
+      g.fillStyle=i%4===0?'#d5c9ff':'#d4eaff';
+      g.beginPath();g.arc(x,y,i%13===0?1.3:.65,0,Math.PI*2);g.fill();
+    }
+    g.restore();
   }
   function drawBg(){
     var th=T[cur],gr,i,s,R,mx,my;
@@ -327,11 +542,64 @@ button:active{transform:scale(.96)}
   }
 
   // ---------- 主场景 ----------
+  var skyFragments=[];
+  function scatterTree(){
+    skyFragments=[];
+    for(var i=0;i<150;i++){
+      var row=i/150,a=spin+row*8*Math.PI*2;
+      skyFragments.push({x:200+Math.sin(a)*(8+row*150)*.78,y:96+row*490,
+        tx:-100+((i*.61803398875)%1)*600,ty:-70+((i*.41421356237)%1)*650,
+        size:i%6===0?2: .8,color:i%6===0?TREE_COLORS[cur][i%3]:'#ffe2a0',phase:i*2.4});
+    }
+  }
+  function drawTreeSky(){
+    if(!treeFadeStart)return;
+    var p=sm((now-treeFadeStart)/2400),gather=endingAt?sm((now-endingAt)/1100):0,i,s,x,y;
+    g.save();g.globalCompositeOperation='lighter';
+    for(i=0;i<skyFragments.length;i++){
+      s=skyFragments[i];x=s.x+(s.tx-s.x)*p;y=s.y+(s.ty-s.y)*p;
+      x+=(Math.sin(now*.0006+s.phase)-Math.sin(treeFadeStart*.0006+s.phase))*5*p;
+      x+=(200-x)*gather;y+=(330-y)*gather;
+      g.globalAlpha=(.35+.35*Math.sin(now*.001+s.phase)*Math.sin(now*.001+s.phase))*(1-gather);
+      g.fillStyle=s.color;g.beginPath();g.arc(x,y,s.size,0,Math.PI*2);g.fill();
+      if(i%6===0){g.globalAlpha*=.35;g.beginPath();g.arc(x,y,s.size*2.5,0,Math.PI*2);g.fill();}
+    }
+    if(gather>0){
+      var halo=g.createRadialGradient(200,330,0,200,330,90);
+      halo.addColorStop(0,'rgba(255,240,197,'+(Math.sin(gather*Math.PI)*.65)+')');halo.addColorStop(1,'rgba(255,220,150,0)');
+      g.globalAlpha=1;g.fillStyle=halo;g.fillRect(110,240,180,180);
+    }
+    g.restore();
+  }
+  function drawChristmasWish(){
+    if(!meteorStart)return;
+    var t=(now-meteorStart)/1000,fade=Math.min(1,t/.8)*Math.max(0,Math.min(1,(4.4-t)/.8)),i,j,x,y,r,a;
+    g.save();g.strokeStyle='#ffe0a1';g.lineWidth=.65;
+    for(i=0;i<22;i++){
+      x=-35+((i*.618034)%1)*470+Math.sin(t*.5+i)*7;
+      y=620-((i*47+t*(12+i%4*3))%720);r=2.5+i%3;
+      g.globalAlpha=fade*(.2+(i%4)*.08);g.save();g.translate(x,y);g.rotate(t*.13+i);
+      g.beginPath();
+      for(j=0;j<6;j++){
+        a=j*Math.PI/3;g.moveTo(0,0);g.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+        g.moveTo(Math.cos(a)*r*.55,Math.sin(a)*r*.55);
+        g.lineTo(Math.cos(a)*r*.55+Math.cos(a+.8)*r*.35,Math.sin(a)*r*.55+Math.sin(a+.8)*r*.35);
+      }
+      g.stroke();g.restore();
+    }
+    g.globalAlpha=sm((t-.8)/.8)*(1-sm((t-3.2)/.8));
+    g.textAlign='center';g.fillStyle='#fff0ce';g.shadowColor='#e5b86d';g.shadowBlur=10;
+    g.font='18px "Noto Serif SC","Songti SC",serif';
+    g.fillText('今晚，把愿望交给星星',200,290);
+    g.shadowBlur=0;g.font='10px Georgia,serif';g.fillStyle='#e4d4ba';g.fillText('A LITTLE CHRISTMAS WISH',200,318);
+    g.restore();
+  }
   function drawScene(introT,dt){
-    var th=T[cur],i,j,s,Ti,sw,b,on,a,o,sc,fu,u,ee,tp,gp,lp,pa;
+    var th=T[cur],i,j,s,Ti,sw,b,on,a,o,sc,fu,u,ee,tp,gp,lp,pa,starFlight,treeGone;
     if(phase===0)return;
     if(!still)spin+=dt*spinRate*16.667;
-    tp=phase===2?1:sm((introT-2)/3.5);
+    tp=phase===2?1:sm((introT-1.8)/3.2);
+    treeGone=!!treeFadeStart&&now-treeFadeStart>1710;
     gp=g.createRadialGradient(200,340,10,200,340,340);gp.addColorStop(0,'rgba(255,190,100,'+(.2*tp)+')');gp.addColorStop(1,'rgba(255,190,100,0)');
     g.fillStyle=gp;g.fillRect(-200,-100,800,900);
     gp=g.createRadialGradient(200,632,10,200,632,250);gp.addColorStop(0,'rgba(235,245,255,'+(.95*tp)+')');gp.addColorStop(1,'rgba(150,185,215,'+(.0)+')');
@@ -339,70 +607,120 @@ button:active{transform:scale(.96)}
     g.globalAlpha=tp*.55;g.fillStyle='#5a3a22';g.fillRect(192,594,16,38);g.globalAlpha=1;
     lp=phase===2?1.2:cl((introT-4.6)/1.6)*1.2;
     // Reference-inspired tree: a golden particle spiral with readable evergreen tiers.
-    if(tp>0){
-      var pcount=480,turns=6.2,py,pr,ang,px,glowA,sz,row,seed,wiggle,depth,spinA,noise,prevX,prevY;
+    if(tp>0&&!treeGone){
+      var pcount=940,turns=7.2,py,pr,ang,px,glowA,sz,row,seed,wiggle,depth,spinA,noise,prevX,prevY,oy,orad,oa,od,ball,ballCols,fx,fy;
       g.save();g.globalCompositeOperation='lighter';
       // A volumetric cone of points rotates around its vertical axis.
       // Depth controls horizontal perspective, brightness, and particle scale.
       for(j=0;j<pcount;j++){
         seed=j*12.9898+78.233;row=(j*0.754877666)%1;
-        py=96+row*490;pr=8+row*150;
+        py=96+row*490;pr=(8+row*157)*(1-.065*Math.sin(row*Math.PI*12));
         spinA=j*2.399963+spin;
         depth=Math.cos(spinA);proj=.38+.62*(depth+1)/2;
         noise=Math.sin(seed*2.1)*.5;
         px=200+Math.sin(spinA)*pr*.78+noise*pr*.11;
-        glowA=(.17+.62*(depth+1)/2)*(.65+.35*Math.sin(now*.002+j*1.43));
-        sz=(.55+(j%37===0?1.6:(j%5)*.16))*(.65+.45*(depth+1)/2);
-        g.globalAlpha=tp*glowA;g.fillStyle=j%19===0?'#fff0bd':(j%4===0?'#8cf4ed':'#ffc84d');
+        glowA=(.15+.7*(depth+1)/2)*(.72+.28*Math.sin(now*.002+j*1.43));
+        sz=(.55+(j%31===0?1.4:(j%5)*.13))*(.55+.65*(depth+1)/2);
+        if(phase===1)glowA*=sm((introT-1.8-row*2)/1.2);
+        g.globalAlpha=tp*glowA;g.fillStyle=TREE_COLORS[cur][j%19===0?2:(j%4===0?1:0)];
         g.beginPath();g.arc(px,py,sz,0,6.2832);g.fill();
       }
       // Perspective spiral is sampled as a 3D helix; far side stays dimmer.
+      g.globalAlpha=tp;
       for(var pass=0;pass<2;pass++){
         prevX=0;prevY=0;g.beginPath();
         for(j=0;j<=320;j++){
-          row=j/320;py=96+row*490;pr=8+row*150;spinA=spin+row*turns*6.2832;
+          row=j/320;py=96+row*490;pr=(8+row*157)*(1-.065*Math.sin(row*Math.PI*12));spinA=spin+row*turns*6.2832;
           depth=Math.cos(spinA);px=200+Math.sin(spinA)*pr*.78;
           if(j===0)g.moveTo(px,py);else g.lineTo(px,py);
         }
-        g.strokeStyle=pass?'rgba(255,226,151,.78)':'rgba(255,170,48,.22)';g.lineWidth=pass?1.15:4;
-        g.shadowColor='#ffc65c';g.shadowBlur=pass?5:12;g.stroke();
+        g.globalAlpha=tp*(pass?.78:.22);g.strokeStyle=TREE_COLORS[cur][0];g.lineWidth=pass?.75:3;
+        g.shadowColor=TREE_COLORS[cur][0];g.shadowBlur=pass?3:9;g.stroke();
       }
       g.shadowBlur=0;
       // A faint central axis and soft depth haze anchor the particle cloud as a tree.
       var haze=g.createRadialGradient(200,365,12,200,365,178);haze.addColorStop(0,'rgba(96,224,220,.08)');haze.addColorStop(1,'rgba(96,224,220,0)');
       g.globalAlpha=tp;g.fillStyle=haze;g.fillRect(15,85,370,510);
-      // Bright star at the tip, plus a few drifting sparks around the silhouette.
+      // A few rotating glass baubles add a clear festive cue without filling the particle tree.
+      g.globalCompositeOperation='source-over';
+      ballCols=cur===11?['#ef5264','#f6d27a','#7be0b0','#fff1d0']:[TREE_COLORS[cur][2],TREE_COLORS[cur][0],TREE_COLORS[cur][1],'#fff1e3'];
+      for(j=0;j<26;j++){
+        row=(j+.5)/26;oy=125+row*444;orad=12+row*136;oa=spin+j*2.399963;
+        od=Math.cos(oa);px=200+Math.sin(oa)*orad*.78;sz=3.3+row*2;
+        var smallSway=still?0:Math.sin(now*(.0012+(j%4)*.00012)+j*2.4)*.12;
+        px-=Math.sin(smallSway)*(sz+3);oy+=(Math.cos(smallSway)-1)*(sz+3);
+        ball=ballCols[j%ballCols.length];
+        g.globalAlpha=tp*(.48+.52*(od+1)/2);
+        var glass=g.createRadialGradient(px-sz*.35,oy-sz*.4,sz*.1,px,oy,sz);glass.addColorStop(0,'#fff9e9');glass.addColorStop(.3,ball);glass.addColorStop(1,'#263940');
+        g.fillStyle=glass;g.beginPath();g.arc(px,oy,sz,0,6.2832);g.fill();
+        g.fillStyle='rgba(255,255,255,.72)';g.beginPath();g.ellipse(px-sz*.32,oy-sz*.34,sz*.24,sz*.16,-.55,0,6.2832);g.fill();
+        if(j%3===0){g.strokeStyle='rgba(255,230,170,.75)';g.lineWidth=.8;g.beginPath();g.moveTo(px,oy-sz-1);g.lineTo(px,oy-sz-3);g.stroke();}
+      }
+      // Small four-point glints twinkle between the baubles.
+      for(j=0;j<16;j++){
+        row=(j+.25)/16;oy=132+row*430;orad=15+row*130;oa=spin+j*3.883222;
+        od=Math.cos(oa);fx=200+Math.sin(oa)*orad*.78;fy=oy;sz=1.8+.65*Math.sin(now*.004+j);
+        g.globalAlpha=tp*(.25+.55*(od+1)/2);g.strokeStyle='rgba(255,242,196,.9)';g.lineWidth=.8;
+        g.beginPath();g.moveTo(fx-sz*2,fy);g.lineTo(fx+sz*2,fy);g.moveTo(fx,fy-sz*2);g.lineTo(fx,fy+sz*2);g.stroke();
+      }
+      // Fine pearl garland and rotating five-point ornaments.
+      for(j=0;j<110;j++){
+        row=(j+.5)/110;oa=spin+row*5.3*Math.PI*2+1.4;od=(Math.cos(oa)+1)/2;
+        px=200+Math.sin(oa)*(8+row*150)*.8;oy=108+row*470;
+        g.globalAlpha=tp*(.12+.55*od);g.fillStyle=TREE_COLORS[cur][1];
+        g.beginPath();g.arc(px,oy,.8+.65*od,0,Math.PI*2);g.fill();
+      }
+      for(j=0;j<9;j++){
+        row=(j+1)/10;oa=spin+j*2.39996;od=(Math.cos(oa)+1)/2;
+        px=200+Math.sin(oa)*(8+row*150)*.79;oy=108+row*465;
+        g.save();g.translate(px,oy);g.rotate(Math.sin(now*.001+j)*.13);
+        g.globalAlpha=tp*(.22+.65*od);g.fillStyle=TREE_COLORS[cur][0];
+        g.strokeStyle='#fff1c5';g.lineWidth=.5;g.beginPath();
+        for(var point=0;point<10;point++){
+          var sr=(point%2?2.5:5.7)*(.7+.3*od),sa=-Math.PI/2+point*Math.PI/5;
+          if(!point)g.moveTo(Math.cos(sa)*sr,Math.sin(sa)*sr);else g.lineTo(Math.cos(sa)*sr,Math.sin(sa)*sr);
+        }
+        g.closePath();g.fill();g.stroke();g.restore();
+      }
+      // The tip star is drawn by the intro/idle star animation below.
       g.globalCompositeOperation='source-over';g.restore();
     }
     for(i=0;i<5;i++){
       Ti=TIERS[i];
       s=phase===2?1:eb((introT-(2+.5*i))/.8);
       if(s<=0)continue;
-      if(phase===1&&!tierFlag[i]&&introT>=2+.5*i){tierFlag[i]=true;spark(200,Ti.by,16,1.6,['#fff8e0','#f6d58a','#ffd36b']);}
       // Reveal the particle cone progressively from the tip during the intro.
     }
     pa=phase===2?1:eb((introT-5.3)/.6);
     if(pa>0){gift(62,584,62,44,'#b5121f','#f1d58a',pa);gift(268,590,70,38,'#1b6a67','#f6efe0',pa);gift(142,602,38,26,'#e0b457','#b5121f',pa);}
     for(i=0;i<orn.length;i++){
-      o=orn[i];sc=eb((now-o.born)/500);if(sc<=0)continue;
-      g.save();g.translate(o.x,o.y);g.scale(sc,sc);
+      o=orn[i];sc=eb((now-o.born)/500);if(phase===1)sc*=sm((introT-3.5)/1.3);if(sc<=0)continue;
+      var sway=still?0:Math.sin(now*(.0011+(i%5)*.00013)+i*2.4)*.085+Math.sin(now*.00047+i)*.025;
+      var orbitRow=cl((o.y-96)/490),orbitRadius=(8+orbitRow*157)*(1-.065*Math.sin(orbitRow*Math.PI*12))*.78;
+      if(o.orbitAngle===undefined)o.orbitAngle=i*2.399963229728653;
+      var orbitAngle=o.orbitAngle+spin,orbitDepth=(Math.cos(orbitAngle)+1)/2,orbitX=200+Math.sin(orbitAngle)*orbitRadius;
+      sc*=.72+.28*orbitDepth;o.drawScale=sc;
+      var hanger=o.r+7;
+      o.drawX=orbitX-Math.sin(sway)*hanger*sc;o.drawY=o.y-hanger*sc+Math.cos(sway)*hanger*sc;
+      g.save();g.globalAlpha=.28+.72*orbitDepth;g.translate(orbitX,o.y-hanger*sc);g.rotate(sway);g.scale(sc,sc);g.translate(0,hanger);
       if(o.ph>=0)drawPhoto(o);else drawBauble(o);
       g.restore();
     }
     // 星星：先飞，再停在树顶
-    if(phase===1&&introT<2){
-      if(introT>=.3){
-        fu=cl((introT-.3)/1.7);ee=1-Math.pow(1-fu,3);
-        u={x:200+Math.sin(fu*7.85)*(1-fu)*95,y:420+(82-420)*ee,s:.35+.65*fu};
-        trail.push({x:u.x,y:u.y,t:now});
-        if(Math.random()<.8)spark(u.x,u.y,1,.6,['#fff1c2','#ffe9b0']);
-        drawStarTrail();
-        drawStar(u.x,u.y,u.s,.5+.5*Math.sin(now*.01));
-      }
-    }else if(phase>=1){
-      if(phase===1&&!landed){landed=true;spark(200,82,60,2.6,['#fff8e0','#f6d58a','#ffd36b','#ffb347']);pulseT=now;}
+    if(phase===1){
+      fu=sm(introT/1.8);
+      u={x:introOrigin.x+(200-introOrigin.x)*fu+Math.sin(fu*Math.PI)*30,y:introOrigin.y+(82-introOrigin.y)*fu};
+      if(fu<1)trail.push({x:u.x,y:u.y,t:now});
       drawStarTrail();
-      drawStar(200,82,phase===1?1+.35*Math.exp(-(introT-2)*5):1,.5+.5*Math.sin(now*.003));
+      drawStar(u.x,u.y,1,.5+.1*Math.sin(now*.002));
+    }else if(phase>=1&&!treeGone){      drawStarTrail();
+      if(meteorStart&&phase===2){
+        starFlight=cl((now-meteorStart)/620);
+        g.save();g.globalAlpha=1-starFlight;drawStar(200,82,1+.48*starFlight,.75);g.restore();
+      }else if(phase===2&&cur===11&&!meteorStart){
+        drawStar(200,82,1.1+.1*Math.sin(now*.004),.65+.35*Math.sin(now*.006));
+        drawStarHint();
+      }else drawStar(200,82,phase===1?1+.35*Math.exp(-(introT-2)*5):1,.5+.5*Math.sin(now*.003));
     }
     // 光点
     g.lineCap='round';
@@ -417,8 +735,14 @@ button:active{transform:scale(.96)}
     g.globalAlpha=1;g.lineCap='butt';
     // 换月份时的一圈光
     a=(now-pulseT)/1000/.9;
-    if(a>=0&&a<1){g.strokeStyle='rgba('+th.gl+','+(.7*(1-a))+')';g.lineWidth=3*(1-a)+1;g.beginPath();g.arc(200,330,30+a*340,0,6.2832);g.stroke();}
-    if(endingAt){var endP=sm((now-endingAt)/1100);g.fillStyle='rgba(5,14,16,'+endP+')';g.fillRect(-300,-200,1000,1100);}
+    if(a>=0&&a<1){g.strokeStyle='rgba(255,218,145,'+(.28*(1-a))+')';g.lineWidth=1.5*(1-a)+.5;g.beginPath();g.arc(200,330,18+a*112,0,6.2832);g.stroke();}
+    if(treeFadeStart){var showerFade=sm((now-treeFadeStart-260)/1450);drawNebula(showerFade);}
+    if(endingAt){var endP=sm((now-endingAt)/1100);g.fillStyle='rgba(5,14,16,'+(endP*.25)+')';g.fillRect(-300,-200,1000,1100);}
+    drawTreeSky();
+
+    drawMeteorShower();
+    drawChristmasWish();
+
   }
   function drawStarTrail(){
     var i,p,q,ag;
@@ -430,6 +754,58 @@ button:active{transform:scale(.96)}
     g.globalAlpha=1;g.lineCap='butt';
   }
 
+  var santaStart=0,santaVoice=null;
+  function launchSanta(){
+    if(santaStart)return;
+    santaStart=performance.now();
+    if('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'){
+      try{
+        santaVoice=new SpeechSynthesisUtterance('Ho ho ho! Merry Christmas!');
+        santaVoice.lang='en-US';santaVoice.volume=.18;santaVoice.rate=.78;santaVoice.pitch=.65;
+        window.speechSynthesis.speak(santaVoice);
+      }catch(ignore){}
+    }
+  }
+  function drawSanta(){
+    if(!santaStart)return;
+    var p=(now-santaStart)/6500;if(p>=1){santaStart=0;return;}
+    var scale=Math.max(.65,Math.min(1,W/650)),x=-280+(W+560)*p,y=H*.21+Math.sin(p*Math.PI*2)*H*.035,i;
+    g.save();g.translate(x,y);g.scale(scale,scale);
+    g.globalAlpha=Math.min(1,p*12,(1-p)*12);
+    for(i=0;i<18;i++){
+      g.fillStyle='rgba(255,225,150,'+((1-i/18)*.6)+')';
+      g.beginPath();g.arc(-60-i*9,20+Math.sin(i*.9+now*.003)*7,1.3,0,Math.PI*2);g.fill();
+    }
+    g.strokeStyle='#e4bb72';g.lineWidth=1.5;g.beginPath();g.moveTo(22,18);g.quadraticCurveTo(95,40,190,2);g.stroke();
+    for(var deer=0;deer<2;deer++){
+      g.save();g.translate(90+deer*85,-3+Math.sin(now*.005+deer)*3);
+      g.strokeStyle='#d1a477';g.lineWidth=2;g.lineCap='round';
+      g.beginPath();g.moveTo(24,-26);g.lineTo(19,-43);g.lineTo(11,-47);g.moveTo(20,-39);g.lineTo(26,-46);
+      g.moveTo(30,-26);g.lineTo(34,-45);g.lineTo(41,-49);g.moveTo(34,-39);g.lineTo(29,-45);g.stroke();
+      g.fillStyle='#b48150';g.beginPath();g.ellipse(0,0,24,12,0,0,Math.PI*2);g.fill();
+      g.beginPath();g.moveTo(12,0);g.lineTo(19,-25);g.lineTo(30,-22);g.lineTo(24,5);g.closePath();g.fill();
+      g.beginPath();g.ellipse(30,-23,13,8,.15,0,Math.PI*2);g.fill();
+      g.beginPath();g.ellipse(19,-30,9,4,-.5,0,Math.PI*2);g.fill();
+      g.strokeStyle='#b48150';g.lineWidth=4;
+      var kick=Math.sin(now*.008+deer)*5;
+      g.beginPath();g.moveTo(-15,6);g.lineTo(-25-kick,18);g.lineTo(-35-kick,17);
+      g.moveTo(-5,8);g.lineTo(-8+kick,23);g.moveTo(12,7);g.lineTo(23+kick,18);g.lineTo(34+kick,14);g.stroke();
+      g.fillStyle='#f3dbb1';g.beginPath();g.ellipse(-23,-3,7,3,-.4,0,Math.PI*2);g.fill();
+      g.fillStyle='#201d22';g.beginPath();g.arc(33,-25,1.8,0,Math.PI*2);g.fill();
+      g.fillStyle=deer===1?'#ff6370':'#49352e';g.shadowColor='#ff566b';g.shadowBlur=deer===1?8:0;
+      g.beginPath();g.arc(43,-21,3.5,0,Math.PI*2);g.fill();g.shadowBlur=0;
+      g.strokeStyle='#ba3445';g.lineWidth=4;g.beginPath();g.moveTo(17,-13);g.lineTo(28,-9);g.stroke();
+      g.fillStyle='#ffda84';g.beginPath();g.arc(22,-6,2.5,0,Math.PI*2);g.fill();g.restore();
+    }
+    g.textAlign='center';
+    g.fillStyle='#bd3347';g.beginPath();g.moveTo(-50,8);g.lineTo(22,8);g.quadraticCurveTo(28,30,5,33);g.lineTo(-35,33);g.closePath();g.fill();
+    g.strokeStyle='#ffdc91';g.lineWidth=3;g.beginPath();g.moveTo(-52,40);g.lineTo(24,40);g.quadraticCurveTo(39,40,38,29);g.stroke();
+    g.lineWidth=2;g.beginPath();g.moveTo(-30,32);g.lineTo(-25,40);g.moveTo(9,31);g.lineTo(15,40);g.stroke();
+    g.fillStyle='#89623c';g.beginPath();g.ellipse(-34,-1,16,20,-.2,0,Math.PI*2);g.fill();
+    g.font='43px "Segoe UI Emoji","Apple Color Emoji",sans-serif';g.fillText('🎅',0,10);
+    g.fillStyle='#fff0cc';g.font='15px Georgia,serif';g.fillText('Ho ho ho! ✦',3,-46);
+    g.restore();
+  }
   function frame(ts){
     var dt=Math.min(.05,(ts-last)/1000)*60,introT=0,vg;
     now=ts;last=ts;
@@ -439,7 +815,8 @@ button:active{transform:scale(.96)}
     g.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy);
     drawScene(introT,dt);
     g.setTransform(dpr,0,0,dpr,0,0);
-    drawFx(true,dt);
+    if(!treeFadeStart)drawFx(true,dt);
+    drawSanta();
     vg=g.createRadialGradient(W/2,H*.5,Math.min(W,H)*.45,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');
     g.fillStyle=vg;g.fillRect(0,0,W,H);
     requestAnimationFrame(frame);
@@ -447,9 +824,24 @@ button:active{transform:scale(.96)}
 
   // ---------- 月份、文字、流程 ----------
   var ui=document.getElementById('ui'),mtEl=document.getElementById('mt'),capEl=document.getElementById('cap'),pills=document.getElementById('pills'),seeBtn=document.getElementById('seephoto'),nextWrap=document.getElementById('nextWrap'),btns=[];
+  function updateMonthOtter(m){
+    var themes=[['新年小水獭','🏮','#efbd66'],['爱心水獭','♥','#f394b5'],['樱花水獭','🌸','#f1b9d1'],['春雨水獭','☂','#9fd8cd'],['阳光水獭','☀','#f1d477'],['西瓜水獭','🍉','#94d8ad'],['海边水獭','🐚','#96d7ef'],['晚风水獭','✦','#baabef'],['月亮水獭','🌙','#f3d99b'],['枫叶水獭','🍁','#ecaa76'],['暖冬水獭','☕','#d5b693'],['圣诞水獭','🎁','#e59595']];
+    var theme=themes[m],art=document.querySelector('.board-otter').cloneNode(true),ns='http://www.w3.org/2000/svg';
+    art.removeAttribute('class');art.setAttribute('aria-label',(m+1)+'月的'+theme[0]);
+    if(m!==11)art.querySelector('.otter-hat').remove();
+    art.querySelector('.otter-heart').setAttribute('fill',theme[2]);
+    var prop=document.createElementNS(ns,'text');prop.setAttribute('x','60');prop.setAttribute('y','109');prop.setAttribute('text-anchor','middle');prop.setAttribute('font-size','25');prop.setAttribute('fill',m===1?'#b9395c':'#fff1cc');prop.textContent=theme[1];
+    art.appendChild(prop);
+    if(m!==11){
+      var flower=document.createElementNS(ns,'text');flower.setAttribute('x','82');flower.setAttribute('y','43');flower.setAttribute('font-size','19');flower.setAttribute('fill',theme[2]);flower.textContent=m===2?'🌸':m===9?'🍁':'✦';art.appendChild(flower);
+    }
+    var holder=document.getElementById('monthOtterArt');holder.replaceChildren(art);
+    document.getElementById('monthOtterLabel').textContent=(m+1)+'月 · '+theme[0];
+  }
   function setMonth(m,fromIntro){
     var i;
     cur=m;orn=ORN[m]||(ORN[m]=place(m));
+      updateMonthOtter(m);
     for(i=0;i<orn.length;i++){orn[i].born=still?-1e9:fromIntro?introStart+(2+.5*orn[i].tier+.45)*1000:now+80+i*55;}
     if(!fromIntro&&phase===2)pulseT=now;
     mtEl.textContent=(m+1)+'月 · '+T[m].n;
@@ -457,7 +849,8 @@ button:active{transform:scale(.96)}
     btns.forEach(function(b,j){b.className=j===m?'on':'';b.setAttribute('aria-pressed',j===m?'true':'false');});
     if(btns[m]&&btns[m].scrollIntoView)btns[m].scrollIntoView({inline:'center',block:'nearest',behavior:still?'auto':'smooth'});
     seeBtn.hidden=!MONTHS[m].length;
-    nextWrap.hidden=m!==11;
+    nextWrap.hidden=true;
+    cv.style.cursor=(m===11&&phase===2)?'pointer':'default';
     fxc=T[m].fx[0];fxk=T[m].fx[1];
   }
   (function(){var i;for(i=0;i<12;i++){(function(j){var b=document.createElement('button');b.type='button';b.textContent=(j+1)+'月';b.addEventListener('click',function(){stopTour();setMonth(j,false);});pills.appendChild(b);btns.push(b);})(i);}})();
@@ -469,17 +862,62 @@ button:active{transform:scale(.96)}
     if(m<11){tmr=setTimeout(function(){tour(m+1);},3800);}
     else{playing=false;}
   }
-  function openLetter(){document.getElementById('ltext').textContent=LETTER;document.getElementById('lfrom').textContent='—— '+FROM;document.getElementById('letter').hidden=false;document.getElementById('lagain').focus();}
-  function nextToLetter(){
+  var noteView=document.getElementById('noteView'),noteFocus=null;
+  function showNote(index){
+    var note=NOTES[index];if(!note)return;
+    noteFocus=document.activeElement;
+    document.getElementById('noteTitle').textContent=note.title;
+    document.getElementById('noteText').textContent=note.text;
+    noteView.hidden=false;document.getElementById('noteClose').focus();
+  }
+  function closeNote(){
+    noteView.hidden=true;
+    if(noteFocus&&noteFocus.focus)noteFocus.focus();
+  }
+  function buildNotes(){
+    var grid=document.getElementById('notesGrid'),i,button,pin,title,preview;
+    grid.innerHTML='';
+    for(i=0;i<NOTES.length;i++){
+      (function(index){
+        button=document.createElement('button');button.type='button';button.className='note';
+        button.setAttribute('aria-label','打开纸条：'+NOTES[index].title);
+        pin=document.createElement('span');pin.className='note-pin';pin.setAttribute('aria-hidden','true');
+        title=document.createElement('span');title.className='note-title';title.textContent=NOTES[index].title;
+        preview=document.createElement('span');preview.className='note-preview';preview.textContent=NOTES[index].text;
+        button.appendChild(pin);button.appendChild(title);button.appendChild(preview);
+        button.addEventListener('click',function(){showNote(index);});grid.appendChild(button);
+      })(i);
+    }
+  }
+  function openBoard(){
+    buildNotes();
+    document.getElementById('ltext').textContent='点击一张纸条，看看里面的话';
+    document.getElementById('lfrom').textContent='—— '+FROM;
+    document.getElementById('lhead').textContent='圣诞留言板';
+    document.getElementById('letter').setAttribute('aria-label','圣诞留言板');
+    document.getElementById('letter').classList.add('board-open');
+    document.getElementById('lagain').textContent='再看一次';
+    document.getElementById('lfree').textContent='回到圣诞树';
+    document.getElementById('letter').hidden=false;document.getElementById('lagain').focus();
+  }
+  function nextToBoard(){
     stopTour();nextWrap.hidden=true;endingAt=now;ui.className='';ui.style.pointerEvents='none';
-    setTimeout(function(){openLetter();endingAt=0;ui.style.pointerEvents='';},1100);
+    setTimeout(function(){openBoard();endingAt=0;ui.style.pointerEvents='';},1100);
+  }
+  function startStarEnding(){
+    if(treeFadeStart||meteorStart||phase!==2||cur!==11)return;
+    stopTour();nextWrap.hidden=true;treeFadeStart=now;scatterTree();createMeteorShower();ui.className='';ui.style.pointerEvents='none';
+    clearTimeout(meteorTimer);meteorTimer=setTimeout(function(){meteorStart=0;meteorites=[];nextToBoard();},4400);
   }
   function finishIntro(){
     phase=2;ui.className='on';
     if(!still){playing=true;tmr=setTimeout(function(){tour(1);},2600);}
   }
+  var introOrigin={x:200,y:420};
   function startIntro(){
-    stopTour();endingAt=0;nextWrap.hidden=true;ui.className='';sparks=[];trail=[];tierFlag=[];landed=false;
+    var openRect=document.getElementById('open').getBoundingClientRect();
+    introOrigin=openRect.width?{x:(openRect.left+openRect.width/2-ox)/k,y:(openRect.top+openRect.height/2-oy)/k}:{x:200,y:420};
+    stopTour();clearTimeout(meteorTimer);meteorStart=0;meteorites=[];treeFadeStart=0;endingAt=0;nextWrap.hidden=true;ui.className='';ui.style.pointerEvents='';sparks=[];trail=[];tierFlag=[];landed=false;
     if(still){phase=2;setMonth(0,false);ui.className='on';playing=true;tmr=setTimeout(function(){tour(1);},3000);return;}
     phase=1;introStart=performance.now();setMonth(0,true);
   }
@@ -502,11 +940,56 @@ button:active{transform:scale(.96)}
     else{music.pause();musicBtn.textContent='♫ 音乐：关';musicBtn.setAttribute('aria-pressed','false');}
   }
   musicBtn.addEventListener('click',function(){toggleMusic();});
-  document.getElementById('nextStep').addEventListener('click',nextToLetter);
-  document.getElementById('open').addEventListener('click',function(){toggleMusic(true);gate.className='gone';setTimeout(function(){gate.hidden=true;},950);startIntro();});
-  document.getElementById('lagain').addEventListener('click',function(){letter.hidden=true;startIntro();});
-  document.getElementById('lfree').addEventListener('click',function(){letter.hidden=true;});
+  var countdownTimer=null;
+  function revealChristmas(){
+    clearInterval(countdownTimer);countdownTimer=null;
+    document.getElementById('christmasCountdown').hidden=true;
+    document.getElementById('open').hidden=false;
+    document.getElementById('gt').hidden=false;document.getElementById('gs').hidden=false;
+    gate.className='gone';setTimeout(function(){gate.hidden=true;},950);startIntro();
+  }
+  document.getElementById('open').addEventListener('click',function(){
+    toggleMusic(true);
+    var today=new Date(),unlock=new Date(today.getFullYear(),11,25).getTime();
+    if(new URLSearchParams(window.location.search).get('preview')==='christmas'){revealChristmas();return;}
+    var previewDays=Number(new URLSearchParams(window.location.search).get('previewDays'));
+    var isPreview=Number.isInteger(previewDays)&&previewDays>=1&&previewDays<=5;
+    if(isPreview)unlock=today.getTime()+previewDays*86400000-1000;
+    document.getElementById('countdownPreview').hidden=!isPreview;
+    if(today.getTime()>=unlock){revealChristmas();return;}
+    this.disabled=true;gate.className='counting';document.getElementById('gt').hidden=true;document.getElementById('gs').hidden=true;
+    document.getElementById('christmasCountdown').hidden=false;
+    function updateCountdown(){
+      var seconds=Math.max(0,Math.ceil((unlock-Date.now())/1000));
+      if(!seconds){if(isPreview){clearInterval(countdownTimer);return;}revealChristmas();return;}
+      var values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+      var finalFive=seconds<=5*86400,eve=seconds<=86400;
+      gate.classList.toggle('final-five',finalFive);gate.classList.toggle('christmas-eve',eve);
+      var milestones=document.getElementById('countdownMilestones');milestones.hidden=!finalFive;
+      if(finalFive){
+        var day=Math.max(1,Math.ceil(seconds/86400)),lit=6-day;
+        var messages=['平安夜，礼物快到了。愿今晚的你，被温柔包围。','还有两天，把最想说的话藏进礼物里。','还有三天，圣诞的星光正慢慢靠近。','还有四天，为你系好礼物上的蝴蝶结。','最后五天，一起点亮这份圣诞期待。'];
+        document.getElementById('countdownHeading').textContent=eve?'平安夜 · 等星星送来礼物 ✦':'圣诞倒数 · 最后的 '+day+' 天 ✦';
+        document.getElementById('countdownMessage').textContent=messages[day-1];
+        for(var starIndex=0;starIndex<5;starIndex++)milestones.children[starIndex].classList.toggle('lit',starIndex<lit);
+        milestones.setAttribute('aria-label','圣诞期待：已点亮 '+lit+' 颗星星，共五颗');
+      }else{
+        document.getElementById('countdownHeading').textContent='这份圣诞惊喜，等到 12 月 25 日再打开 ✦';
+        document.getElementById('countdownMessage').textContent='愿等待的每一天，都有一点甜。';
+      }
+      ['countDays','countHours','countMinutes','countSeconds'].forEach(function(id,index){document.getElementById(id).textContent=String(values[index]).padStart(2,'0');});
+    }
+    countdownTimer=setInterval(updateCountdown,1000);updateCountdown();
+  });
+  document.getElementById('lagain').addEventListener('click',function(){letter.hidden=true;letter.classList.remove('board-open');startIntro();});
+  document.getElementById('lfree').addEventListener('click',function(){letter.hidden=true;letter.classList.remove('board-open');treeFadeStart=0;endingAt=0;ui.className='on';ui.style.pointerEvents='';});
   document.getElementById('gt').textContent='有一份礼物，给'+TO;
+  var entranceDate=new Date(),entrancePreview=Number(new URLSearchParams(location.search).get('previewDays'));
+  var entranceDays=Number.isInteger(entrancePreview)&&entrancePreview>=1&&entrancePreview<=5?entrancePreview:Math.ceil((new Date(entranceDate.getFullYear(),11,25)-entranceDate)/86400000);
+  if(new URLSearchParams(location.search).get('preview')==='christmas')entranceDays=0;
+  document.getElementById('gs').textContent=entranceDays>0?'轻点星星，开启圣诞期待':'轻点星星，打开你的圣诞礼物';
+  if(entranceDays>0&&entranceDays<=5)document.getElementById('gateMessage').textContent=entranceDays===1?'平安夜快乐。星星正替你守着这份惊喜。':'还有 '+entranceDays+' 天，藏好的圣诞心意就要送到你身边。';
+  else if(entranceDays<=0)document.getElementById('gateMessage').textContent='圣诞快乐！等了这么久，这份心意终于可以交给你。';
   document.getElementById('ttl').textContent='给'+TO+'的圣诞礼物';
 
   // ---------- 看大图 ----------
@@ -521,17 +1004,22 @@ button:active{transform:scale(.96)}
   function openLb(m,kk){if(!MONTHS[m].length)return;lbM=m;lbK=kk||0;lastFocus=document.activeElement;showLb();lb.hidden=false;document.getElementById('lbx').focus();}
   function closeLb(){lb.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
   function step(d){var c=MONTHS[lbM].length;if(c<2)return;lbK=(lbK+d+c)%c;showLb();}
-  document.getElementById('lbx').addEventListener('click',closeLb);
+  
+  document.getElementById('noteClose').addEventListener('click',closeNote);
+  noteView.addEventListener('click',function(e){if(e.target===noteView)closeNote();});
   document.getElementById('lbp').addEventListener('click',function(){step(-1);});
   document.getElementById('lbn').addEventListener('click',function(){step(1);});
   lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
-  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);});
+  document.addEventListener('keydown',function(e){if(!noteView.hidden){if(e.key==='Escape')closeNote();return;}if(lb.hidden)return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);});
   seeBtn.addEventListener('click',function(){openLb(cur,0);});
   cv.addEventListener('click',function(e){
+    var moonRadius=Math.max(18,Math.min(W,H)*.04);
+    if(!treeFadeStart&&Math.hypot(e.clientX-W*.8,e.clientY-H*.13)<=moonRadius+12){launchSanta();return;}
     var px,py,i,o,best=-1,bd=1e9,d;
     if(phase!==2)return;
     px=((e.clientX-ox)/k),py=((e.clientY-oy)/k);
-    for(i=0;i<orn.length;i++){o=orn[i];if(o.ph<0)continue;d=Math.hypot(px-o.x,py-o.y);if(d<=o.r+8&&d<bd){bd=d;best=i;}}
+    if(cur===11&&!meteorStart&&Math.hypot(px-200,py-82)<=42){startStarEnding();return;}
+    for(i=0;i<orn.length;i++){o=orn[i];if(o.ph<0)continue;d=Math.hypot(px-(o.drawX===undefined?o.x:o.drawX),py-(o.drawY===undefined?o.y:o.drawY));if(d<=o.r*(o.drawScale||1)+8&&d<bd){bd=d;best=i;}}
     if(best>=0){stopTour();openLb(cur,orn[best].ph);}
   });
 

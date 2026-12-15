@@ -130,6 +130,72 @@ button:active{transform:scale(.96)}
 @media(max-height:550px){@keyframes countdownStar{to{transform:translateY(-115px) scale(.4)}}}
 @media(prefers-reduced-motion:reduce){#gate.counting #open{animation:none;transform:translateY(-155px) scale(.55)}#gate.counting #christmasCountdown,#gate.counting .countdown-grid span,#gate.counting:before,#gate.counting:after{animation:none}}
 </style>
+<style>
+/* Quiet colors, softer light, and comfortable reading space. */
+#ttl{letter-spacing:.16em;color:#d6c8ad}
+#mt{background:none;color:#eadbc0;font-size:24px;letter-spacing:.1em;font-weight:400}
+#cap{letter-spacing:.08em;line-height:1.8;color:#d2d9d6}
+#top{top:calc(env(safe-area-inset-top,0px) + 52px)}
+#pills{gap:6px}
+#pills button{border-color:rgba(220,211,190,.15);background:rgba(17,35,43,.6);padding:9px 14px}
+#pills button.on{background:#dac9a7;color:#283738;box-shadow:none}
+#music{background:rgba(16,32,41,.65);border-color:rgba(220,211,190,.22)}
+#gate:not(.counting){background:radial-gradient(ellipse at 50% 48%,#293d40,#142b34 55%,#101f2c)}
+.gate-frame{border-color:rgba(230,202,142,.16);box-shadow:none}
+.gate-kicker{letter-spacing:.2em;opacity:.75}
+.gate-message{font-size:14px;letter-spacing:.05em;line-height:2.1}
+#letter.board-open{background:rgba(9,21,29,.76)}
+#letter.board-open .card{border:1px solid #a99570;background:linear-gradient(155deg,#29443d,#1c3432);box-shadow:0 18px 60px rgba(0,0,0,.3);padding:26px clamp(18px,4vw,38px)}
+#letter.board-open .card:before,#letter.board-open .card:after{display:none}
+#lhead{font-size:23px;letter-spacing:.1em;margin:10px 0 16px;font-weight:400}
+#letter.board-open #ltext{color:#d4dcd4;line-height:1.9}
+.note{box-shadow:0 5px 12px rgba(0,0,0,.18);padding:27px 18px 20px}
+.note:hover{box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.note-title{letter-spacing:.03em;font-size:16px}
+.note-preview{font-size:14px;line-height:1.85;opacity:.85}
+.note-paper{max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#f7efde,#eee2cc);box-shadow:0 18px 50px rgba(0,0,0,.32);transform:none}
+#noteText{font-size:17px;line-height:2.1;overflow-wrap:anywhere}
+.board-otter,#monthOtter svg{animation-duration:6s}
+.christmas-garland .bulb{animation-duration:5s}
+@keyframes glow{50%{transform:scale(1.045);filter:brightness(1.08)}}
+@media(max-height:600px){#top{top:42px}#mt{font-size:20px;margin:4px 0}#cap{font-size:12px}}
+</style>
+<style>
+#gate:not(.counting){background:radial-gradient(ellipse at 50% 55%,rgba(189,152,91,.13),transparent 40%),radial-gradient(ellipse at 50% 25%,#29434a,#172d36 50%,#0c1d29);gap:18px}
+#gate:not(.counting) .gate-frame{inset:clamp(18px,4vw,42px);border-radius:180px 180px 22px 22px;border-color:rgba(225,203,159,.3)}
+.gate-frame:after{content:"";position:absolute;inset:9px;border:1px solid rgba(225,203,159,.1);border-radius:inherit}
+#gate .gate-trim{top:8vh;left:calc(50% - min(35vw,240px));width:min(70vw,480px);opacity:.7}
+.gate-date{position:absolute;bottom:7vh;font:9px Georgia,serif;letter-spacing:.2em;color:#bcae93;display:flex;align-items:center;gap:14px}
+.gate-date span{font-size:22px;font-style:italic;color:#e0cda6;padding:0 14px;border-left:1px solid #726955;border-right:1px solid #726955}
+#gate .gate-kicker{font-size:12px;letter-spacing:.3em;color:#bfad8c;margin-bottom:0}
+#gate #gt{font-size:clamp(22px,5.5vw,34px);letter-spacing:.12em;color:#f0e5cf;margin:0;text-shadow:0 3px 18px rgba(0,0,0,.15)}
+#gate .gate-message{max-width:290px;color:#bbc9c8;font-size:13px;line-height:2.2}
+#gate:not(.counting) #open{position:relative;width:130px;height:130px;margin:12px 0;border:1px solid rgba(226,202,150,.2);background:radial-gradient(circle,rgba(249,221,159,.28),rgba(249,221,159,.035) 65%);box-shadow:0 0 55px rgba(226,187,110,.08);text-shadow:0 0 16px #ffd98a;font-size:52px}
+#gate:not(.counting) #open:after{content:"";position:absolute;inset:-9px;border:1px dashed rgba(225,203,159,.16);border-radius:50%;pointer-events:none}
+#gate #gs{font-size:12px;letter-spacing:.12em;color:#d8c9ab;opacity:.85}
+.gate-sparkles{position:absolute;inset:0;pointer-events:none}
+.gate-sparkles span{position:absolute;color:#e4cfa3;font-size:15px;opacity:.4;animation:welcomeTwinkle 5s ease-in-out infinite alternate}
+.gate-sparkles span:nth-child(1){left:17%;top:28%}.gate-sparkles span:nth-child(2){right:18%;top:38%;font-size:9px;animation-delay:-2s}
+.gate-sparkles span:nth-child(3){left:24%;top:69%;font-size:10px;animation-delay:-3s}.gate-sparkles span:nth-child(4){right:22%;top:74%;font-size:12px;animation-delay:-1s}
+.gate-sparkles span:nth-child(5){left:10%;top:49%;font-size:8px}.gate-sparkles span:nth-child(6){right:31%;top:23%;font-size:7px;animation-delay:-4s}
+@keyframes welcomeTwinkle{to{opacity:.15;transform:scale(.8)}}
+@media(max-height:650px){#gate .gate-trim{top:3vh;height:48px}.gate-date{bottom:5vh}#gate:not(.counting){gap:10px}#gate:not(.counting) #open{margin:3px 0}#gate .gate-message{line-height:1.8}}
+@media(max-height:480px){.gate-date,#gate .gate-trim{display:none}#gate .gate-frame{inset:12px}#gate:not(.counting){gap:6px}}
+@media(prefers-reduced-motion:reduce){.gate-sparkles span{animation:none}}
+</style>
+<style>
+/* A simple, relaxed welcome screen. */
+#gate:not(.counting){background:linear-gradient(160deg,#203741,#122731);gap:16px}
+#gate .gate-frame,#gate .gate-trim,#gate .gate-date,#gate .gate-sparkles,#gate .gate-kicker{display:none}
+#gate #gt{font-size:clamp(22px,5vw,28px);letter-spacing:.04em;font-weight:400;color:#f1e9d9;text-shadow:none;max-width:85vw;line-height:1.6}
+#gate .gate-message{font-size:14px;line-height:1.9;letter-spacing:.02em;color:#bccbcf;max-width:280px}
+#gate:not(.counting) #open{border:0;box-shadow:none;background:radial-gradient(circle,rgba(245,220,160,.17),transparent 68%);font-size:49px;margin:8px 0;width:130px;height:130px;text-shadow:0 0 16px rgba(255,218,143,.55);animation:none;transition:transform .3s,filter .3s}
+#gate:not(.counting) #open:hover{transform:scale(1.04);filter:brightness(1.1)}
+#gate:not(.counting) #open:active{transform:scale(.96)}
+#gate:not(.counting) #open:after{display:none}
+#gate #gs{font-size:12px;letter-spacing:.04em;color:#b5c3c6;opacity:1}
+@media(max-height:550px){#gate:not(.counting){gap:8px}#gate .gate-message{display:none}}
+</style>
 </head>
 <body>
 <canvas id="scene" aria-label="圣诞夜里的一棵圣诞树，树上挂着一年十二个月的回忆" role="img"></canvas>
@@ -153,6 +219,8 @@ button:active{transform:scale(.96)}
 </div>
 
 <div id="gate">
+  <div class="gate-sparkles gate-intro" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
+  <div class="gate-date gate-intro">DECEMBER <span>25</span> A GIFT FOR YOU</div>
   <div class="gate-frame gate-intro" aria-hidden="true"></div>
   <svg class="gate-trim gate-intro" viewBox="0 0 500 80" aria-hidden="true">
     <path d="M15 10Q250 100 485 10" fill="none" stroke="#406b53" stroke-width="10"/>
@@ -160,7 +228,7 @@ button:active{transform:scale(.96)}
     <g fill="#ffe3a0" style="filter:drop-shadow(0 0 5px #eac477)"><circle cx="55" cy="24" r="3"/><circle cx="130" cy="42" r="3"/><circle cx="207" cy="55" r="3"/><circle cx="293" cy="55" r="3"/><circle cx="370" cy="42" r="3"/><circle cx="445" cy="24" r="3"/></g>
     <path d="M250 48Q221 24 225 49Q229 63 250 48Q279 24 275 49Q271 63 250 48L242 75L255 67L265 76L255 49" fill="#b64352"/>
   </svg>
-  <p class="gate-kicker gate-intro">A LITTLE CHRISTMAS MAGIC</p>
+  <p class="gate-kicker gate-intro">写给你的一场圣诞</p>
   <div id="christmasCountdown" hidden>
     <p id="countdownPreview" hidden style="font-size:12px;opacity:.65">预览模式 · 不影响正式倒计时</p>
     <p id="countdownHeading">这份圣诞惊喜，等到 12 月 25 日再打开 ✦</p>
@@ -171,7 +239,7 @@ button:active{transform:scale(.96)}
     <p id="countdownMessage">愿等待的每一天，都有一点甜。</p>
   </div>
   <p id="gt">有一份礼物，给你</p>
-    <p class="gate-message gate-intro" id="gateMessage">有一份圣诞惊喜，正在等你。<br>愿这个冬天，多一点温柔。</p>
+    <p class="gate-message gate-intro" id="gateMessage">给你准备了一点圣诞惊喜。</p>
   <button id="open" type="button" aria-label="轻点星星，打开礼物">✦</button>
   <p id="gs">轻点星星</p>
 </div>
@@ -398,7 +466,7 @@ button:active{transform:scale(.96)}
   function drawPhoto(o){
     var r=o.r,im=imgs[cur][o.ph],w,h,s;
     g.strokeStyle='#e8cf9a';g.lineWidth=1.1;g.beginPath();g.moveTo(0,-r-2.6);g.lineTo(0,-r-7);g.stroke();
-    g.save();g.shadowColor='rgba(255,220,140,.7)';g.shadowBlur=12;g.fillStyle='#e8cf9a';g.beginPath();g.arc(0,0,r+2.6,0,6.2832);g.fill();g.restore();
+    g.save();g.shadowColor='rgba(255,220,140,.7)';g.shadowBlur=6;g.fillStyle='#e8cf9a';g.beginPath();g.arc(0,0,r+2.6,0,6.2832);g.fill();g.restore();
     g.save();g.beginPath();g.arc(0,0,r,0,6.2832);g.clip();
     if(im){w=im.naturalWidth;h=im.naturalHeight;s=Math.min(w,h);g.drawImage(im,(w-s)/2,(h-s)/2,s,s,-r,-r,2*r,2*r);}
     else{g.fillStyle='rgba(20,40,46,.9)';g.fillRect(-r,-r,2*r,2*r);}
@@ -508,6 +576,35 @@ button:active{transform:scale(.96)}
     }
     g.restore();
   }
+  function drawWinterVillage(){
+    var i,j,x,y,h,w,scale=Math.min(W/420,H/700),gr;
+    g.save();
+    // Distant pines stay subdued so the illuminated tree remains the focus.
+    for(i=0;i<22;i++){
+      x=(i+.3)*W/22;y=H*(.78+.018*Math.sin(i*1.8));h=(24+(i*17)%45)*scale;w=h*.24;
+      g.globalAlpha=.5;g.fillStyle=i%2?'#1b3a49':'#234351';
+      g.beginPath();g.moveTo(x,y-h);
+      for(j=1;j<=4;j++){g.lineTo(x+w*j/4,y-h+h*j/4);g.lineTo(x+w*j/7,y-h+h*j/4);}
+      g.lineTo(x-w,y);
+      for(j=3;j>=1;j--){g.lineTo(x-w*j/7,y-h+h*j/4);g.lineTo(x-w*j/4,y-h+h*j/4);}
+      g.closePath();g.fill();
+    }
+    g.globalAlpha=1;
+    x=W*.16;y=H*.81;g.translate(x,y);g.scale(scale,scale);
+    gr=g.createRadialGradient(0,5,0,0,5,65);gr.addColorStop(0,'rgba(247,191,111,.14)');gr.addColorStop(1,'rgba(247,191,111,0)');
+    g.fillStyle=gr;g.fillRect(-65,-60,130,130);
+    g.fillStyle='#3f4143';g.fillRect(-27,-31,54,34);
+    g.fillStyle='#323c43';g.fillRect(14,-56,7,24);
+    g.fillStyle='#66808c';g.beginPath();g.moveTo(-35,-30);g.lineTo(0,-57);g.lineTo(35,-30);g.closePath();g.fill();
+    g.strokeStyle='#a4b9bd';g.lineWidth=3;g.lineJoin='round';g.beginPath();g.moveTo(-35,-31);g.lineTo(0,-58);g.lineTo(35,-31);g.stroke();
+    g.fillStyle='#dcb47c';g.shadowColor='#edc38d';g.shadowBlur=8;
+    g.fillRect(-19,-22,13,13);g.fillRect(7,-22,13,13);g.shadowBlur=0;
+    g.strokeStyle='#6b6254';g.lineWidth=1;
+    for(i=0;i<2;i++){x=-19+i*26;g.beginPath();g.moveTo(x+6.5,-22);g.lineTo(x+6.5,-9);g.moveTo(x,-15.5);g.lineTo(x+13,-15.5);g.stroke();}
+    g.strokeStyle='rgba(188,202,207,.14)';g.lineWidth=4;g.lineCap='round';
+    g.beginPath();g.moveTo(17,-59);g.bezierCurveTo(6,-70,30,-78,20,-90);g.stroke();
+    g.restore();
+  }
   function drawBg(){
     var th=T[cur],gr,i,s,R,mx,my;
     gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#061224');gr.addColorStop(.55,'#0f2a44');gr.addColorStop(1,'#16384a');
@@ -523,7 +620,35 @@ button:active{transform:scale(.96)}
     g.fillStyle='rgba(200,180,140,.18)';g.beginPath();g.arc(mx-R*.3,my-R*.2,R*.25,0,6.2832);g.arc(mx+R*.35,my+R*.3,R*.18,0,6.2832);g.fill();
     g.fillStyle='#0f2b42';g.beginPath();g.moveTo(0,H*.78);g.quadraticCurveTo(W*.25,H*.69,W*.5,H*.77);g.quadraticCurveTo(W*.78,H*.84,W,H*.74);g.lineTo(W,H);g.lineTo(0,H);g.fill();
     g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=1.5;g.beginPath();g.moveTo(0,H*.78);g.quadraticCurveTo(W*.25,H*.69,W*.5,H*.77);g.quadraticCurveTo(W*.78,H*.84,W,H*.74);g.stroke();
-    g.fillStyle='#0a2133';g.beginPath();g.moveTo(0,H*.87);g.quadraticCurveTo(W*.3,H*.8,W*.6,H*.87);g.quadraticCurveTo(W*.85,H*.92,W,H*.85);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    drawWinterVillage();
+    gr=g.createLinearGradient(0,H*.82,0,H);gr.addColorStop(0,'#284552');gr.addColorStop(1,'#132c3d');
+    g.fillStyle=gr;g.beginPath();g.moveTo(0,H*.87);g.quadraticCurveTo(W*.3,H*.8,W*.6,H*.87);g.quadraticCurveTo(W*.85,H*.92,W,H*.85);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+  }
+  function drawMonthMotif(x,y,size,angle){
+    g.save();g.translate(x,y);g.rotate(angle);g.scale(size,size);g.lineWidth=.18;
+    g.beginPath();
+    if(cur===1){
+      g.moveTo(0,1.2);g.bezierCurveTo(-2,-.1,-1.3,-1.7,0,-.6);g.bezierCurveTo(1.3,-1.7,2,-.1,0,1.2);g.fill();
+    }else if(cur===2){
+      g.fillStyle='#f3c1d3';g.moveTo(0,1.5);g.bezierCurveTo(-1.8,.3,-1.1,-1.5,0,-.8);g.bezierCurveTo(1.2,-1.5,1.6,.5,0,1.5);g.fill();
+    }else if(cur===9||cur===10){
+      g.moveTo(0,-1.6);g.quadraticCurveTo(2,.3,0,1.5);g.quadraticCurveTo(-1.7,.1,0,-1.6);g.fill();
+      g.strokeStyle='rgba(255,233,188,.65)';g.beginPath();g.moveTo(0,-1);g.lineTo(0,1.9);g.stroke();
+    }else if(cur===11){
+      for(var arm=0;arm<6;arm++){g.rotate(Math.PI/3);g.moveTo(0,0);g.lineTo(0,-1.5);g.moveTo(-.35,-.85);g.lineTo(0,-.55);g.lineTo(.35,-.85);}g.stroke();
+    }else if(cur===8){
+      g.fillStyle='#f6df9c';g.arc(0,0,1.3,.3,5.4);g.quadraticCurveTo(-.4,-.2,1.24,.38);g.fill();
+    }else if(cur===5){
+      g.fillStyle='#a1d4a4';g.arc(0,0,1.6,0,Math.PI);g.closePath();g.fill();
+      g.beginPath();g.fillStyle='#ef9a9f';g.arc(0,0,1.2,0,Math.PI);g.fill();
+      g.fillStyle='#734c50';g.fillRect(-.55,.4,.18,.25);g.fillRect(.35,.4,.18,.25);
+    }else if(cur===4){
+      g.arc(0,0,.6,0,Math.PI*2);g.fill();
+      for(var ray=0;ray<8;ray++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(0,-.95);g.lineTo(0,-1.4);g.stroke();}
+    }else{
+      g.moveTo(0,-1.5);g.lineTo(.35,-.35);g.lineTo(1.1,0);g.lineTo(.35,.35);g.lineTo(0,1.5);g.lineTo(-.35,.35);g.lineTo(-1.1,0);g.lineTo(-.35,-.35);g.closePath();g.fill();
+    }
+    g.restore();
   }
   function drawFx(near,dt){
     var i,f,sz,vy,up=fxk==='bubble',rain=fxk==='rain';
@@ -536,7 +661,13 @@ button:active{transform:scale(.96)}
       g.globalAlpha=near?.95:.55;g.beginPath();
       if(rain){g.moveTo(f.x,f.y);g.lineTo(f.x-1.5,f.y+9);g.stroke();}
       else if(up){g.arc(f.x,f.y,sz+1,0,6.2832);g.stroke();}
-      else{g.arc(f.x,f.y,sz,0,6.2832);g.fill();}
+      else if(cur===7){
+        g.globalAlpha=(near?.55:.3)*(.35+.65*Math.pow(Math.sin(now*.0008+i),2));
+        g.fillStyle='#dfefb0';g.arc(f.x,f.y,sz*.75,0,6.2832);g.fill();
+        if(i%5===0){g.globalAlpha*=.15;g.beginPath();g.arc(f.x,f.y,sz*3,0,6.2832);g.fill();}
+      }
+      else if(i%5===0){g.globalAlpha=near?.58:.28;drawMonthMotif(f.x,f.y,sz*1.7,f.p*.18);}
+      else{g.globalAlpha=near?.45:.25;g.arc(f.x,f.y,sz*.65,0,6.2832);g.fill();}
     }
     g.globalAlpha=1;
   }
@@ -594,11 +725,43 @@ button:active{transform:scale(.96)}
     g.shadowBlur=0;g.font='10px Georgia,serif';g.fillStyle='#e4d4ba';g.fillText('A LITTLE CHRISTMAS WISH',200,318);
     g.restore();
   }
+  var treeMonthChanged=-10000;
+  function drawMemoryTree(alpha){
+    var winter=cur<2,autumn=cur>=8,spring=cur===2||cur===3;
+    var colors=winter?['#bcd5df','#e3edf0']:cur===2?['#e9b1ca','#ffe0e6']:spring?['#9bc8a5','#d2dfb4']:autumn?['#d9a16b','#efd095']:['#76ada0','#add0a4'];
+    var i,j,a,x,y,bx,by,side,leaf,wind=still?0:Math.sin(now*.0005)*2;
+    g.save();g.globalAlpha=alpha;g.lineCap='round';
+    g.strokeStyle='#897866';g.lineWidth=9;
+    g.beginPath();g.moveTo(200,607);g.bezierCurveTo(188,510,214,375,198,210);g.stroke();
+    for(i=0;i<12;i++){
+      side=i%2?1:-1;by=510-i*24;bx=200+side*(90+Math.sin(i*1.7)*35);y=by-65;
+      g.strokeStyle=winter?'#8fa2a8':'#958571';g.lineWidth=3.5-i*.18;
+      g.beginPath();g.moveTo(200,by+40);g.quadraticCurveTo(200+side*40,by,bx+wind,y);g.stroke();
+      g.lineWidth=1.2;
+      for(j=0;j<3;j++){
+        x=bx+side*(j-1)*19;y=by-65-j*14;
+        g.beginPath();g.moveTo(bx-side*24,by-35);g.lineTo(x+wind,y);g.stroke();
+        for(leaf=0;leaf<(winter?5:cur===10?9:24);leaf++){
+          a=leaf*2.39996+i;var radius=Math.sqrt((leaf+.5)/(winter?5:cur===10?9:24))*33;
+          var lx=x+Math.cos(a)*radius+wind,ly=y+Math.sin(a)*radius*.7;
+          g.globalAlpha=alpha*(winter?.65:.35+.3*((leaf%4)/3));g.fillStyle=colors[leaf%2];
+          g.beginPath();g.ellipse(lx,ly,winter?2:cur===2?4:5,winter?1.3:2.5,a,0,Math.PI*2);g.fill();
+        }
+        g.globalAlpha=alpha;
+      }
+    }
+    for(i=0;i<24;i++){
+      a=i*2.39996;x=200+Math.sin(a)*105;y=235+i*12;
+      g.globalAlpha=alpha*(.4+.15*Math.sin(now*.001+i));g.fillStyle='#ffe0a2';g.beginPath();g.arc(x,y,1.3,0,Math.PI*2);g.fill();
+    }
+    g.restore();
+  }
   function drawScene(introT,dt){
     var th=T[cur],i,j,s,Ti,sw,b,on,a,o,sc,fu,u,ee,tp,gp,lp,pa,starFlight,treeGone;
     if(phase===0)return;
     if(!still)spin+=dt*spinRate*16.667;
     tp=phase===2?1:sm((introT-1.8)/3.2);
+    if(phase===2)tp*=sm((now-treeMonthChanged)/900);
     treeGone=!!treeFadeStart&&now-treeFadeStart>1710;
     gp=g.createRadialGradient(200,340,10,200,340,340);gp.addColorStop(0,'rgba(255,190,100,'+(.2*tp)+')');gp.addColorStop(1,'rgba(255,190,100,0)');
     g.fillStyle=gp;g.fillRect(-200,-100,800,900);
@@ -607,7 +770,8 @@ button:active{transform:scale(.96)}
     g.globalAlpha=tp*.55;g.fillStyle='#5a3a22';g.fillRect(192,594,16,38);g.globalAlpha=1;
     lp=phase===2?1.2:cl((introT-4.6)/1.6)*1.2;
     // Reference-inspired tree: a golden particle spiral with readable evergreen tiers.
-    if(tp>0&&!treeGone){
+    if(cur!==11&&tp>0&&!treeGone)drawMemoryTree(tp);
+    if(cur===11&&tp>0&&!treeGone){
       var pcount=940,turns=7.2,py,pr,ang,px,glowA,sz,row,seed,wiggle,depth,spinA,noise,prevX,prevY,oy,orad,oa,od,ball,ballCols,fx,fy;
       g.save();g.globalCompositeOperation='lighter';
       // A volumetric cone of points rotates around its vertical axis.
@@ -619,7 +783,7 @@ button:active{transform:scale(.96)}
         depth=Math.cos(spinA);proj=.38+.62*(depth+1)/2;
         noise=Math.sin(seed*2.1)*.5;
         px=200+Math.sin(spinA)*pr*.78+noise*pr*.11;
-        glowA=(.15+.7*(depth+1)/2)*(.72+.28*Math.sin(now*.002+j*1.43));
+        glowA=(.15+.7*(depth+1)/2)*(.85+.15*Math.sin(now*.001+j*1.43));
         sz=(.55+(j%31===0?1.4:(j%5)*.13))*(.55+.65*(depth+1)/2);
         if(phase===1)glowA*=sm((introT-1.8-row*2)/1.2);
         g.globalAlpha=tp*glowA;g.fillStyle=TREE_COLORS[cur][j%19===0?2:(j%4===0?1:0)];
@@ -692,11 +856,13 @@ button:active{transform:scale(.96)}
       // Reveal the particle cone progressively from the tip during the intro.
     }
     pa=phase===2?1:eb((introT-5.3)/.6);
-    if(pa>0){gift(62,584,62,44,'#b5121f','#f1d58a',pa);gift(268,590,70,38,'#1b6a67','#f6efe0',pa);gift(142,602,38,26,'#e0b457','#b5121f',pa);}
+    if(pa>0&&cur===11){gift(62,584,62,44,'#b5121f','#f1d58a',pa);gift(268,590,70,38,'#1b6a67','#f6efe0',pa);gift(142,602,38,26,'#e0b457','#b5121f',pa);}
     for(i=0;i<orn.length;i++){
       o=orn[i];sc=eb((now-o.born)/500);if(phase===1)sc*=sm((introT-3.5)/1.3);if(sc<=0)continue;
+      if(cur!==11&&o.ph<0)continue;
       var sway=still?0:Math.sin(now*(.0011+(i%5)*.00013)+i*2.4)*.085+Math.sin(now*.00047+i)*.025;
       var orbitRow=cl((o.y-96)/490),orbitRadius=(8+orbitRow*157)*(1-.065*Math.sin(orbitRow*Math.PI*12))*.78;
+      if(cur!==11)orbitRadius=85+Math.sin(orbitRow*Math.PI)*25;
       if(o.orbitAngle===undefined)o.orbitAngle=i*2.399963229728653;
       var orbitAngle=o.orbitAngle+spin,orbitDepth=(Math.cos(orbitAngle)+1)/2,orbitX=200+Math.sin(orbitAngle)*orbitRadius;
       sc*=.72+.28*orbitDepth;o.drawScale=sc;
@@ -713,12 +879,12 @@ button:active{transform:scale(.96)}
       if(fu<1)trail.push({x:u.x,y:u.y,t:now});
       drawStarTrail();
       drawStar(u.x,u.y,1,.5+.1*Math.sin(now*.002));
-    }else if(phase>=1&&!treeGone){      drawStarTrail();
+    }else if(phase>=1&&!treeGone&&cur===11){      drawStarTrail();
       if(meteorStart&&phase===2){
         starFlight=cl((now-meteorStart)/620);
         g.save();g.globalAlpha=1-starFlight;drawStar(200,82,1+.48*starFlight,.75);g.restore();
       }else if(phase===2&&cur===11&&!meteorStart){
-        drawStar(200,82,1.1+.1*Math.sin(now*.004),.65+.35*Math.sin(now*.006));
+        drawStar(200,82,1.04+.035*Math.sin(now*.002),.5+.12*Math.sin(now*.002));
         drawStarHint();
       }else drawStar(200,82,phase===1?1+.35*Math.exp(-(introT-2)*5):1,.5+.5*Math.sin(now*.003));
     }
@@ -754,17 +920,14 @@ button:active{transform:scale(.96)}
     g.globalAlpha=1;g.lineCap='butt';
   }
 
-  var santaStart=0,santaVoice=null;
+  // Add a recorded Santa laugh at this path; no synthetic speech fallback.
+  var santaStart=0,santaVoice=new Audio('./assets/music/santa-hohoho.mp3');
+  santaVoice.preload='none';santaVoice.volume=.22;
   function launchSanta(){
     if(santaStart)return;
     santaStart=performance.now();
-    if('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'){
-      try{
-        santaVoice=new SpeechSynthesisUtterance('Ho ho ho! Merry Christmas!');
-        santaVoice.lang='en-US';santaVoice.volume=.18;santaVoice.rate=.78;santaVoice.pitch=.65;
-        window.speechSynthesis.speak(santaVoice);
-      }catch(ignore){}
-    }
+    santaVoice.currentTime=0;
+    santaVoice.play().catch(function(){/* Keep the visual easter egg if the clip is unavailable. */});
   }
   function drawSanta(){
     if(!santaStart)return;
@@ -840,6 +1003,7 @@ button:active{transform:scale(.96)}
   }
   function setMonth(m,fromIntro){
     var i;
+      if(cur!==m)treeMonthChanged=now;
     cur=m;orn=ORN[m]||(ORN[m]=place(m));
       updateMonthOtter(m);
     for(i=0;i<orn.length;i++){orn[i].born=still?-1e9:fromIntro?introStart+(2+.5*orn[i].tier+.45)*1000:now+80+i*55;}
@@ -1031,3 +1195,5 @@ button:active{transform:scale(.96)}
 </script>
 </body>
 </html>
+
+

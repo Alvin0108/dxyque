@@ -471,7 +471,7 @@ button:active{transform:scale(.96)}
   var W=0,H=0,dpr=1,k=1,ox=0,oy=0,now=0,last=0;
   var phase=0,introStart=0,cur=11,orn=[],ORN={},imgs=[],tierCv=[],stars=[],flakes=[],sparks=[],trail=[],tierFlag=[],landed=false,pulseT=-1e9,endingAt=0,meteorStart=0,meteorites=[],meteorTimer=null,treeFadeStart=0;
   var fxc='255,255,255',fxk='dot',tmr=null,playing=false;
-  var spin=0,spinRate=.0003;
+  var spin=0,spinRate=.0005;
 
   function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
   function cl(x){return x<0?0:x>1?1:x;}
@@ -1040,7 +1040,7 @@ button:active{transform:scale(.96)}
     if(phase===0)return;
     treeSway=cur===11&&!still&&!treeFadeStart?(Math.sin(now*.00055)*.006+Math.sin(now*.00023)*.002)*(phase===1?sm((introT-2)/3):1):0;
     g.save();g.translate(200,607);g.rotate(treeSway);g.translate(-200,-607);
-    if(!still)spin+=dt*spinRate*16.667;
+    spin+=dt*spinRate*16.667;
     tp=phase===2?1:sm((introT-1.8)/3.2);
     if(phase===2)tp*=sm((now-treeMonthChanged)/900);
     treeGone=!!treeFadeStart&&now-treeFadeStart>1710;
@@ -1364,6 +1364,18 @@ button:active{transform:scale(.96)}
     constActive=false;constWatch=false;meteorStart=0;meteorites=[];document.getElementById('constSkip').hidden=true;
     if(toBoard)nextToBoard();
   }
+  var starSay=null,SAYS=['新的一年，愿你一切顺利','愿你一直被人放在心上','花开的时候，想和你一起看','下雨了，记得带伞','愿你像夏天一样明亮','第一口西瓜，留给你','有机会一起去看海吧','晚风很温柔，你也是','月亮圆的时候，愿你也圆满','秋天很美，记得抬头看看','天冷了，多穿一点','圣诞快乐，有你真好'];
+  function drawStarSay(){
+    if(!starSay||!constActive)return;
+    var t=now-starSay.at;if(t>3500){starSay=null;return;}
+    var m=P2M[starSay.i],p=CSTARS[starSay.i],text=CAPS[m]||SAYS[m],w,x,y;
+    g.save();g.globalAlpha=Math.min(1,t/350,(3500-t)/500);g.font='14px "Noto Serif SC","Songti SC",serif';
+    g.textAlign='center';g.textBaseline='middle';w=g.measureText(text).width+28;
+    x=Math.min(Math.max(p[0],w/2+20),380-w/2);y=p[1]-34-Math.min(1,t/500)*6;
+    g.fillStyle='rgba(20,38,48,.94)';g.strokeStyle='rgba(232,207,154,.55)';g.lineWidth=1;
+    g.beginPath();g.rect(x-w/2,y-16,w,32);g.fill();g.stroke();
+    g.fillStyle='#fff0ce';g.fillText(text,x,y+1);g.restore();
+  }
   function lightStar(i){
     if(constLit[i])return;
     constLit[i]=true;constLitAt[i]=now;cburst(CSTARS[i][0],CSTARS[i][1],26,2.4);chime(P2M[i]);
@@ -1469,7 +1481,7 @@ button:active{transform:scale(.96)}
     drawBg();drawFx(false,dt);
     g.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy);
     drawScene(introT,dt);
-    drawConstellation();
+    drawConstellation();drawStarSay();
     g.setTransform(dpr,0,0,dpr,0,0);
     if(!treeFadeStart)drawFx(true,dt);
     if(cur===11){drawMist(true);drawBokeh();}
@@ -1670,7 +1682,7 @@ button:active{transform:scale(.96)}
   }
   document.getElementById('open').addEventListener('click',function(){
     toggleMusic(true);
-    var today=new Date(),unlock=new Date(today.getFullYear(),11,25).getTime();
+    var today=new Date(),unlock=new Date(2026,11,25).getTime();
     if(new URLSearchParams(window.location.search).get('preview')==='christmas'){revealChristmas();return;}
     var previewDays=Number(new URLSearchParams(window.location.search).get('previewDays'));
     var isPreview=Number.isInteger(previewDays)&&previewDays>=1&&previewDays<=5;
@@ -1706,7 +1718,7 @@ button:active{transform:scale(.96)}
   document.getElementById('lfree').addEventListener('click',function(){letter.hidden=true;letter.classList.remove('board-open');treeFadeStart=0;endingAt=0;ui.className='on';ui.style.pointerEvents='';});
   document.getElementById('gt').textContent='有一份礼物，给'+TO;
   var entranceDate=new Date(),entrancePreview=Number(new URLSearchParams(location.search).get('previewDays'));
-  var entranceDays=Number.isInteger(entrancePreview)&&entrancePreview>=1&&entrancePreview<=5?entrancePreview:Math.ceil((new Date(entranceDate.getFullYear(),11,25)-entranceDate)/86400000);
+  var entranceDays=Number.isInteger(entrancePreview)&&entrancePreview>=1&&entrancePreview<=5?entrancePreview:Math.ceil((new Date(2026,11,25)-entranceDate)/86400000);
   if(new URLSearchParams(location.search).get('preview')==='christmas')entranceDays=0;
   document.getElementById('gs').textContent=entranceDays>0?'轻点星星，开启圣诞期待':'轻点星星，打开你的圣诞礼物';
   if(entranceDays>0&&entranceDays<=5)document.getElementById('gateMessage').textContent=entranceDays===1?'平安夜快乐。星星正替你守着这份惊喜。':'还有 '+entranceDays+' 天，藏好的圣诞心意就要送到你身边。';
@@ -1740,7 +1752,7 @@ button:active{transform:scale(.96)}
     if(constActive){
       var cx0=(e.clientX-ox)/k,cy0=(e.clientY-oy)/k,cb=-1,cd=1e9,cdd,ci;
       for(ci=0;ci<12;ci++){cdd=Math.hypot(cx0-CSTARS[ci][0],cy0-CSTARS[ci][1]);if(cdd<=32&&cdd<cd){cd=cdd;cb=ci;}}
-      if(cb>=0&&now-constStart>800){lightStar(cb);lbM=P2M[cb];lbK=0;lastFocus=document.activeElement;showLb();lb.hidden=false;document.getElementById('lbx').focus();}
+      if(cb>=0&&now-constStart>800){lightStar(cb);starSay={i:cb,at:now};checkConstDone();}
       return;
     }
     var moonRadius=Math.max(18,Math.min(W,H)*.04);
